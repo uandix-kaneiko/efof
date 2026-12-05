@@ -46,7 +46,7 @@ p{margin:0}
 @media(max-width:900px){.top .wrap{display:flex;flex-wrap:wrap;justify-content:center;padding:12px 0 4px;gap:2px 16px}.mark{width:100%;margin-bottom:4px}.mark b{font-size:24px}.mark b.ko{font-size:20px}.top nav{gap:16px}.top nav:first-child{order:2}.top nav:last-child{order:3}.top nav a{font-size:13.5px}}
 </style>
 <header class="top"><div class="wrap">
-  <nav aria-label="왼쪽 메뉴"><a href="#welcome">소개</a><a href="#classics">대회</a><a href="#hall">챔피언</a></nav>
+  <nav aria-label="왼쪽 메뉴"><a href="#welcome">소개</a><a href="#format">방식</a><a href="#classics">대회</a><a href="#hall">챔피언</a></nav>
   <a class="mark" href="#top"><b class="ko">골프, 여행 그리고 사람</b><span>Everything For Our Future</span></a>
   <nav aria-label="오른쪽 메뉴"><a href="#gallery">갤러리</a><a href="#lounge">멤버스 라운지</a><a href="#tenth">제10회</a></nav>
 </div></header>
@@ -87,6 +87,56 @@ p{margin:0}
     <div class="g"><b>IX</b><span>지금까지의 대회</span></div>
     <div class="g"><b>16</b><span>제9회 참가 · 4개 조</span></div>
     <div class="g"><b>2027</b><span>제10회 · 10주년</span></div>
+  </div>
+</div></section>
+
+<style>
+.format{background:#f7f2ea}
+.format .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 80px;align-items:end;margin-bottom:clamp(40px,5vw,72px)}
+.format .head p{color:var(--sub)}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.day{padding:clamp(28px,3.4vw,44px) clamp(18px,2.6vw,36px) clamp(28px,3.4vw,44px) 0;border-right:1px solid var(--line)}
+.day+.day{padding-left:clamp(18px,2.6vw,36px)}
+.day:last-child{border-right:0;padding-right:0}
+.day .when{font-family:"Cormorant",serif;font-style:italic;font-size:20px;color:var(--brass)}
+.day .big{font-family:"Italiana",serif;font-size:clamp(40px,4.4vw,56px);line-height:1;margin:10px 0 18px}
+.day h3{font-size:22px}
+.day p{color:var(--sub);margin-top:12px;font-size:15.5px}
+.day .tag{display:inline-block;margin-top:18px;font-size:13px;letter-spacing:.1em;color:var(--brass);border-bottom:1px solid var(--brass);padding-bottom:2px}
+.day.rule{background:var(--esp);color:#ece2d2;padding:clamp(28px,3.4vw,44px) clamp(20px,2.6vw,36px)!important;border-right:0}
+.day.rule .when{color:var(--brass2)}
+.day.rule .big{color:var(--brass2)}
+.day.rule p{color:#c4b892}
+.day.rule .tag{color:var(--brass2);border-color:var(--brass2)}
+@media(max-width:820px){.format .head{grid-template-columns:minmax(0,1fr)}.days{grid-template-columns:minmax(0,1fr)}.day,.day+.day{padding:28px 0;border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+<section class="band format" id="format"><div class="wrap">
+  <div class="head">
+    <div><p class="label">The Format</p><h2 style="margin-top:16px">1박 2일, 두 번의 라운드</h2></div>
+    <p>첫날은 둘이 한 팀이 되어 함께 치고, 이튿날은 각자의 이름으로 칩니다. 함께 웃는 하루와 스스로를 시험하는 하루가 Bae's Classic Open의 두 얼굴입니다.</p>
+  </div>
+  <div class="days">
+    <article class="day">
+      <p class="when">Day One</p>
+      <div class="big">Best Ball</div>
+      <h3>2인 1조 베스트볼</h3>
+      <p>두 사람이 한 조가 되어 각자 공을 치고, 홀마다 둘 중 더 좋은 점수를 팀 점수로 삼습니다. 한 사람이 흔들리면 다른 한 사람이 받쳐 주는 날입니다.</p>
+      <span class="tag">제9회 베스트볼 69타 (−3)</span>
+    </article>
+    <article class="day">
+      <p class="when">Day Two</p>
+      <div class="big">Stroke Play</div>
+      <h3>개인 스트로크전</h3>
+      <p>18홀 동안 친 타수를 모두 더해 겨룹니다. 이날의 개인전 우승자가 그해 Bae's Classic Open의 챔피언이 됩니다.</p>
+      <span class="tag">챔피언 이름은 멤버스 라운지에서</span>
+    </article>
+    <article class="day rule">
+      <p class="when">The Champion's Rule</p>
+      <div class="big">+3</div>
+      <h3>우승할 때마다 핸디캡 +3</h3>
+      <p>개인전 우승자는 다음 해 대회부터 핸디캡이 3타 늘어납니다. 우승할 때마다 3타씩 더해지고, 두 번 우승하면 6타가 됩니다. 잘 치는 사람만 계속 이기는 대회가 아니라, 스무 명 모두에게 우승의 기회가 돌아가게 하려는 우리만의 약속입니다.</p>
+      <span class="tag">Everything For Our Future</span>
+    </article>
   </div>
 </div></section>
 
@@ -143,7 +193,7 @@ p{margin:0}
   <div>
     <p class="label">The Hall of Champions</p>
     <h2 style="margin-top:16px">해마다 한 사람의 이름이<br>이 벽에 오릅니다</h2>
-    <p class="sub">우승자의 이름은 멤버스 라운지에서만 공개합니다. 이곳에는 그해를 기억하게 하는 한 줄만 남겨 둡니다.</p>
+    <p class="sub">이튿날 개인 스트로크전의 우승자가 그해의 챔피언입니다. 이름이 오를 때마다 다음 해 핸디캡이 3타씩 늘어납니다. 우승자의 이름은 멤버스 라운지에서만 공개합니다.</p>
   </div>
   <div class="roll" id="roll"></div>
 </div></section>
@@ -259,7 +309,7 @@ p{margin:0}
 </style>
 <footer class="foot"><div class="wrap">
   <div><a class="mark" href="#top"><b>E.F.O.F.</b><span>Everything For Our Future</span></a><p style="margin-top:22px;max-width:34ch">골프, 여행, 그리고 사람. 스무 명의 회원이 함께 쌓아 가는 프라이빗 소사이어티.</p></div>
-  <div><h4>Explore</h4><a href="#welcome">소개</a><a href="#classics">대회</a><a href="#hall">챔피언</a><a href="#gallery">갤러리</a></div>
+  <div><h4>Explore</h4><a href="#welcome">소개</a><a href="#format">대회 방식</a><a href="#classics">대회</a><a href="#hall">챔피언</a><a href="#gallery">갤러리</a></div>
   <div><h4>Members</h4><a href="#lounge">멤버스 라운지</a><a href="#tenth">제10회 안내</a><a href="#tenth">기록 맡기기</a></div>
   <div class="base"><span>© 2026 E.F.O.F. All rights reserved.</span><span style="font-family:Cormorant,serif;font-style:italic;font-size:16px">Golf · Travel · People</span></div>
 </div></footer>
