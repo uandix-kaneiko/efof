@@ -68,14 +68,19 @@ p{margin:0}
 <section class="hero" id="top" aria-label="첫 화면">
   <img class="bg" src="img/hero.jpg" alt="석회석 아치와 기둥 사이로 해 질 녘 골프 코스와 먼 산이 내다보이는 테라스" fetchpriority="high">
   <div class="shade" aria-hidden="true"></div>
-  <div class="crest"><img src="img/emblem-solid.png" alt="Bae's Classic 엠블럼"><p>Home of Bae's Classic Open</p></div>
   <p class="cap">The Terrace, at dusk</p>
 </section>
 
 <style>
+.welcome{position:relative}
+.seal{display:block;width:clamp(96px,9vw,124px);height:auto;margin:calc(-1*clamp(80px,11vw,160px) - clamp(60px,5.6vw,77px)) auto clamp(18px,2vw,26px);position:relative;z-index:2;filter:drop-shadow(0 12px 22px rgba(27,26,23,.38))}
 .welcome p.lead{max-width:640px;margin:28px auto 0;color:var(--sub);font-size:17px}
 .welcome h2{font-size:clamp(30px,4vw,46px)}
 .welcome .en{font-family:"Italiana",serif;font-size:clamp(40px,6vw,72px);line-height:1.05;margin-bottom:22px}
+.host{display:flex;align-items:center;justify-content:center;gap:18px;margin:clamp(36px,5vw,56px) auto 0;max-width:560px;text-align:left}
+.host img{width:96px;height:auto;flex:none}
+.host p{font-size:15px;color:var(--sub)}
+.host b{display:block;font-family:"Nanum Myeongjo",serif;font-weight:700;color:var(--ink);font-size:17px}
 .glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(56px,7vw,96px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .g{padding:30px 12px;text-align:center;border-left:1px solid var(--line)}
 .g:first-child{border-left:0}
@@ -84,11 +89,13 @@ p{margin:0}
 @media(max-width:700px){.glance{grid-template-columns:repeat(2,minmax(0,1fr))}.g:nth-child(3){border-left:0}.g:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 </style>
 <section class="band welcome center" id="welcome"><div class="wrap">
+  <img class="seal" src="img/emblem-solid.png" alt="Bae's Classic 엠블럼">
   <p class="label">Welcome</p>
   <div class="thin"></div>
   <p class="en">A Private Society<br>of Golf, Travel &amp; People</p>
   <h2>오래 머물고 싶은 모임이 있습니다</h2>
   <p class="lead">E.F.O.F.는 Everything For Our Future, 우리의 내일을 위한 모든 것이라는 이름의 골프 모임입니다. 열여섯 명의 회원이 해마다 가을이면 한자리에 모여 Bae's Classic Open을 치르고, 그 사이사이 함께 여행을 떠납니다. 이곳은 그 시간들을 정성껏 모셔 두는 곳입니다.</p>
+  <div class="host"><img src="img/epo.svg" alt="퍼터에 기대 선 에포"><p><b>에포</b>E.F.O.F.의 안내를 맡은 컨시어지입니다.<br>"어서 오세요, 회원님. 오늘 그린 상태가 아주 좋습니다."</p></div>
   <div class="glance">
     <div class="g"><b>16</b><span>회원</span></div>
     <div class="g"><b>IX</b><span>지금까지의 대회</span></div>
@@ -366,7 +373,7 @@ p{margin:0}
       <div><b>사진과 영상</b><span>휴대폰 속 원본 그대로</span></div>
       <div><b>간직한 물건</b><span>현수막, 초대장, 스코어카드</span></div>
     </div>
-    <button class="btn" type="button" id="tip">컨시어지에 맡기기</button>
+    <div style="display:flex;align-items:flex-end;justify-content:center;gap:14px;margin-top:30px"><img src="img/epo.svg" alt="" style="width:74px;height:auto"><button class="btn" type="button" id="tip" style="margin:0 0 18px">컨시어지 에포에게 맡기기</button></div>
     <p class="note" id="tipNote" hidden>기록 접수 창구는 회원 단체방에 올릴 설문으로 연결할 예정입니다.</p>
   </div>
 </section>
