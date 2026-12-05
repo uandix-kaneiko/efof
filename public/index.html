@@ -45,6 +45,7 @@ p{margin:0}
 .mark b{display:block;font-family:"Italiana",serif;font-weight:400;font-size:30px;letter-spacing:.32em;padding-left:.32em}
 .mark b.ko{font-family:"Nanum Myeongjo",serif;font-weight:700;font-size:24px;letter-spacing:.08em;padding-left:.08em;white-space:nowrap}
 .mark span{display:block;font-family:"Cormorant",serif;font-size:11.5px;letter-spacing:.34em;color:var(--brass);margin-top:6px;text-transform:uppercase}
+@media(max-width:640px){.hero .cap{display:none}}
 @media(max-width:900px){.top .wrap{display:flex;flex-wrap:wrap;justify-content:center;padding:12px 0 4px;gap:2px 16px}.mark{width:100%;margin-bottom:4px}.mark b{font-size:24px}.mark b.ko{font-size:20px}.top nav{gap:16px}.top nav:first-child{order:2}.top nav:last-child{order:3}.top nav a{font-size:13.5px}}
 </style>
 <header class="top"><div class="wrap">
@@ -55,15 +56,19 @@ p{margin:0}
 
 <style>
 .hero{position:relative;height:min(88svh,860px);min-height:460px;background:#d9cbb6;overflow:hidden}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 60%}
-.hero .shade{position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(transparent,rgba(42,34,29,.45))}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 60%}
+.hero .crest{position:absolute;left:50%;bottom:clamp(28px,5vh,56px);transform:translateX(-50%);text-align:center;color:#f6efe4}
+.hero .crest img{position:static;width:clamp(96px,9vw,132px);height:auto;animation:none;filter:drop-shadow(0 6px 18px rgba(0,0,0,.55))}
+.hero .crest p{font-family:"Cormorant",serif;font-size:13px;letter-spacing:.3em;text-transform:uppercase;margin-top:10px;text-shadow:0 1px 8px rgba(0,0,0,.6);white-space:nowrap}
+.hero .shade{position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(27,26,23,.62))}
 .hero .cap{position:absolute;left:max(6vw,20px);bottom:28px;color:#f6efe4;font-family:"Cormorant",serif;font-style:italic;font-size:17px;text-shadow:0 1px 8px rgba(0,0,0,.35)}
-.hero img{animation:drift 24s ease-in-out infinite alternate}
+.hero img.bg{animation:drift 24s ease-in-out infinite alternate}
 @keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.08)}}
 </style>
 <section class="hero" id="top" aria-label="첫 화면">
-  <img src="img/hero.jpg" alt="석회석 아치와 기둥 사이로 해 질 녘 골프 코스와 먼 산이 내다보이는 테라스" fetchpriority="high">
+  <img class="bg" src="img/hero.jpg" alt="석회석 아치와 기둥 사이로 해 질 녘 골프 코스와 먼 산이 내다보이는 테라스" fetchpriority="high">
   <div class="shade" aria-hidden="true"></div>
+  <div class="crest"><img src="img/emblem-solid.png" alt="Bae's Classic 엠블럼"><p>Home of Bae's Classic Open</p></div>
   <p class="cap">The Terrace, at dusk</p>
 </section>
 
