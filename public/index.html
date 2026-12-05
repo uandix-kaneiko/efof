@@ -128,7 +128,7 @@ p{margin:0}
       <div class="big">Stroke Play</div>
       <h3>개인 스트로크전</h3>
       <p>18홀 동안 친 타수를 모두 더해 겨룹니다. 이날의 개인전 우승자가 그해 Bae's Classic Open의 챔피언이 됩니다.</p>
-      <span class="tag">챔피언 이름은 멤버스 라운지에서</span>
+      <span class="tag">챔피언 보드에 이름이 오릅니다</span>
     </article>
     <article class="day rule">
       <p class="when">The Champion's Rule</p>
@@ -270,7 +270,7 @@ p{margin:0}
 .rr{display:grid;grid-template-columns:5em minmax(0,1fr) auto;gap:20px;align-items:baseline;padding:22px 0;border-bottom:1px solid rgba(212,188,147,.35)}
 .rr .y{font-family:"Cormorant",serif;font-size:30px;color:var(--brass2);line-height:1}
 .rr .t{font-family:"Nanum Myeongjo",serif;font-size:18px}
-.rr .t small{display:block;font-family:"Cormorant",serif;font-style:italic;font-size:17px;color:#a99a84;margin-top:2px}
+.rr .t small{display:block;font-family:"Noto Sans KR",sans-serif;font-size:14px;color:#a99a84;margin-top:4px}
 .rr .r{font-size:14px;color:#cdbfa8;text-align:right}
 .rr.dim{opacity:.45}
 @media(max-width:820px){.hall .wrap{grid-template-columns:minmax(0,1fr)}.rr{grid-template-columns:3.8em minmax(0,1fr)}.rr .r{grid-column:2;text-align:left}}
@@ -279,8 +279,8 @@ p{margin:0}
   <div>
     <p class="label">The Hall of Champions</p>
     <h2 style="margin-top:16px">해마다 한 사람의 이름이<br>이 벽에 오릅니다</h2>
-    <div class="recs"><div><b>6</b><span>역대 개인 챔피언</span></div><div><b>3</b><span>한 사람의 최다 우승</span></div><div><b>72</b><span>역대 최저타 · 제8회</span></div></div>
-    <p class="sub">이튿날 개인 스트로크전의 우승자가 그해의 챔피언입니다. 이름이 오를 때마다 다음 해 핸디캡이 3타씩 늘어납니다. 우승자의 이름은 멤버스 라운지에서만 공개합니다.</p>
+    <div class="recs"><div><b>6</b><span>역대 개인 챔피언</span></div><div><b>3</b><span>최다 우승 · 함영호</span></div><div><b>72</b><span>역대 최저타 · 함영호</span></div></div>
+    <p class="sub">이튿날 개인 스트로크전의 우승자가 그해의 챔피언입니다. 이름이 오를 때마다 다음 해 핸디캡이 3타씩 늘어납니다. 이름 옆의 숫자는 그 우승으로 다음 해부터 더해진 핸디캡입니다.</p>
   </div>
   <div class="roll" id="roll"></div>
 </div></section>
@@ -341,7 +341,7 @@ p{margin:0}
     <p class="sub">비밀번호 대신, 등록된 이메일로 보내 드리는 인증번호가 열쇠가 됩니다. 화면에서 가리는 것이 아니라 문 자체를 잠가 두기 때문에, 주소를 아셔도 회원이 아니면 들어오실 수 없습니다.</p>
     <ul class="amen">
       <li>참가자 명단과 조 편성<span>Pairings</span></li>
-      <li>성적표와 역대 우승자<span>Scorecards</span></li>
+      <li>회차별 개인 성적표<span>Scorecards</span></li>
       <li>함께한 사람들의 사진과 영상<span>Portraits</span></li>
       <li>행사 일정과 숙소 안내<span>Itinerary</span></li>
       <li>초대장과 현수막 원본<span>Archive</span></li>
@@ -419,16 +419,16 @@ document.getElementById('suites').innerHTML = T.map(t => `<article class="suite"
 
 /* 챔피언 */
 const C = [
-  ['2027','X','제10회','The Tenth — awaiting its champion','10주년',0],
-  ['2026','IX','제9회 · 동촌GC','Revealed to members','동타 끝 우승 · 핸디캡 +3',0],
-  ['2025','VIII','제8회 · 스카이밸리CC','Revealed to members','핸디캡 +3',0],
-  ['2024','VII','제7회 · 영종도','Revealed to members','세 번째 우승 · +9',0],
-  ['','VI','제6회 · 자유로CC','OB vs YB 하모니매치','개인 챔피언 없음',1],
-  ['','V','제5회 · 자유로CC','Revealed to members','두 번째 우승 · +6',0],
-  ['','IV','제4회 · 무안CC','Revealed to members','핸디캡 +3',0],
-  ['','III','제3회 · 무안CC','Revealed to members','핸디캡 +3',0],
-  ['','II','제2회 · 골든베이CC','Revealed to members','핸디캡 +3',0],
-  ['','I','제1회 · 골든베이CC','Revealed to members','초대 챔피언 · +3',0]
+  ['2027','X','—','제10회 · 다음 이름을 기다립니다','10주년',0],
+  ['2026','IX','안상규','제9회 · 동촌GC · 베스트볼 우승 배영삼·정춘식','동타 끝 우승 · +3',0],
+  ['2025','VIII','배영삼','제8회 · 스카이밸리CC','첫 우승 · +3',0],
+  ['2024','VII','함영호','제7회 · 영종도','세 번째 우승 · +9',0],
+  ['','VI','하모니매치','제6회 · 자유로CC · OB vs YB','개인 챔피언 없음',1],
+  ['','V','함영호','제5회 · 자유로CC','두 번째 우승 · +6',0],
+  ['','IV','윤홍준','제4회 · 무안CC','+3',0],
+  ['','III','김민규','제3회 · 무안CC','+3',0],
+  ['','II','함영호','제2회 · 골든베이CC','첫 우승 · +3',0],
+  ['','I','최익락','제1회 · 골든베이CC','초대 챔피언 · +3',0]
 ];
 document.getElementById('roll').innerHTML = C.map(([y, rn, t, en, r, dim]) => `<div class="rr${dim ? ' dim' : ''}"><span class="y">${y || rn}</span><span class="t">${t}<small>${en}</small></span><span class="r">${r}</span></div>`).join('');
 
