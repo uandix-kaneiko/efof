@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Cinzel:wght@400;600&family=Cormorant:ital,wght@0,400;0,500;1,400&family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Bodoni+Moda:ital@0;1&family=Great+Vibes&family=Cinzel:wght@400;600&family=Cormorant:ital,wght@0,400;0,500;1,400&family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE 최고급 리조트 호텔의 고요함 — 말은 적게, 여백은 넉넉히
    IDEA 회원제 프라이빗 호텔: 로비에서 환영받고, 스위트처럼 대회를 둘러보고, 객실 열쇠로 라운지에 들어간다
@@ -25,7 +25,7 @@
    COLOUR 석회석 #efe9e0, 모래 #e2d7c6, 에스프레소 #2a221d, 황동 #a8865a — 한 세계로 고정
    TYPE Italiana(영문 표제) + Cormorant(영문 숫자·이탤릭) + 나눔명조(국문 제목) + Noto Sans KR 300(본문)
    LAYOUT 가운데 로고 머리글, 화면 가득한 아치 풍경, 이하 가운데 인사말과 좌우 교차 스위트 목록 / 휴대폰은 한 줄로 */
-:root{color-scheme:light;--stone:#efe9e0;--sand:#e2d7c6;--esp:#2a221d;--esp2:#3a2f28;--brass:#a8865a;--brass2:#d4bc93;--ink:#2a221d;--sub:#7a6d61;--line:#cfc2ae}
+:root{color-scheme:light;--stone:#f7f2e8;--sand:#efe6d3;--esp:#10261d;--esp2:#3a2418;--brass:#a8843e;--brass2:#e3c98a;--ink:#2b241c;--sub:#76654d;--line:#dccba3;--green:#10261d;--maho:#3a2418;--gold:linear-gradient(135deg,#a88540,#f0dc9e 30%,#b89448 55%,#e9d290 80%,#8c6c2e)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
@@ -39,6 +39,41 @@ p{margin:0}
 .wrap{max-width:1160px;margin:0 auto}
 .center{text-align:center}
 .thin{width:1px;height:56px;background:var(--brass);margin:28px auto;opacity:.7}
+/* A+C 리스타일: 공개 칸은 파리 궁전 호텔(상아·샴페인 금박), 안쪽 방은 런던 클럽(초록·마호가니·황동) */
+.flour{display:block;width:220px;height:22px;margin:14px auto}
+.script{font-family:"Great Vibes",cursive;font-size:clamp(36px,4vw,48px);color:var(--brass);line-height:1}
+.top{background:rgba(247,242,232,.96);border-bottom:1px solid var(--line)}
+.top nav a{letter-spacing:.16em}
+.mark b.ko{letter-spacing:.14em}
+.mark span{font-family:"Bodoni Moda",serif;letter-spacing:.34em}
+.top .mark::before{content:"✦  MAISON DE GOLF  ✦";display:block;font-family:"Bodoni Moda",serif;font-size:10px;letter-spacing:.42em;color:var(--brass);margin-bottom:6px;white-space:pre}
+.hero{height:auto!important;min-height:0!important;background:var(--stone)!important;padding:clamp(18px,3vw,36px) max(4vw,16px) 0;overflow:visible!important}
+.hero .frame{position:relative;padding:clamp(8px,1vw,14px);background:var(--gold);box-shadow:0 30px 60px -30px rgba(60,40,10,.55)}
+.hero .frame .inner{position:relative;height:min(74svh,700px);min-height:380px;overflow:hidden;border:2px solid #5e4820}
+.hero .cap{bottom:22px}
+.welcome .en,.it,.gal figcaption b,.tl h3,.day .big{font-family:"Bodoni Moda",serif!important}
+.welcome .en{font-size:clamp(36px,5vw,62px);letter-spacing:.01em}
+.label{font-family:"Bodoni Moda",serif;font-size:12.5px;letter-spacing:.34em}
+.arch{padding:9px;background:var(--gold);box-shadow:0 30px 60px -30px rgba(60,40,10,.5)}
+.arch img{inset:9px!important;width:calc(100% - 18px)!important;height:calc(100% - 18px)!important;border-radius:999px 999px 0 0}
+.arch .veil{inset:9px;border-radius:999px 999px 0 0}
+.suite .no,.el .rn,.trow .rn,.rbig b,.g b{font-family:"Bodoni Moda",serif!important}
+.hall{background:var(--green) url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2260%22%20height%3D%2230%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23c9a050%22%20stroke-width%3D%221%22%20opacity%3D%22.16%22%3E%3Cpath%20d%3D%22M0%2030%20A30%2030%200%200%201%2060%2030%22/%3E%3Cpath%20d%3D%22M10%2030%20A20%2020%200%200%201%2050%2030%22/%3E%3Cpath%20d%3D%22M20%2030%20A10%2010%200%200%201%2040%2030%22/%3E%3C/g%3E%3C/svg%3E")!important}
+.hall .roll,.hall .recs{border-color:rgba(227,201,138,.45)}
+.hall .rr{border-bottom-color:rgba(227,201,138,.3)}
+.hall .rr .y,.hall .recs b{font-family:"Cinzel",serif!important;color:var(--brass2)}
+.hall .rr .t{font-family:"Nanum Myeongjo",serif}
+.lounge{background:var(--maho)!important}
+.day.rule{background:var(--green)!important}
+.trow .fill{background:var(--green)}
+.foot{background:var(--green) url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2260%22%20height%3D%2230%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23c9a050%22%20stroke-width%3D%221%22%20opacity%3D%22.16%22%3E%3Cpath%20d%3D%22M0%2030%20A30%2030%200%200%201%2060%2030%22/%3E%3Cpath%20d%3D%22M10%2030%20A20%2020%200%200%201%2050%2030%22/%3E%3Cpath%20d%3D%22M20%2030%20A10%2010%200%200%201%2040%2030%22/%3E%3C/g%3E%3C/svg%3E")!important}
+.card{background:#fffaf0!important;border:1px solid #d9c592!important;outline:1px solid #d9c592!important;outline-offset:6px!important}
+.card::before{display:none}
+.btn{background:var(--green)!important;color:#f3e6c4!important;font-family:"Cinzel",serif!important;letter-spacing:.2em!important;border:1px solid #b8964e!important}
+.btn:hover{background:#1a3a2c!important}
+.lounge .btn{background:transparent!important}
+.lounge .btn:hover{background:rgba(227,201,138,.12)!important}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -80,11 +115,11 @@ p{margin:0}
 .hero img.bg{animation:drift 24s ease-in-out infinite alternate}
 @keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.08)}}
 </style>
-<section class="hero" id="top" aria-label="첫 화면">
+<section class="hero" id="top" aria-label="첫 화면"><div class="frame"><div class="inner">
   <img class="bg" src="img/hero.webp" alt="석회석 아치와 기둥 사이로 해 질 녘 골프 코스와 먼 산이 내다보이는 테라스" fetchpriority="high">
   <div class="shade" aria-hidden="true"></div>
   <p class="cap">The Terrace, at dusk</p>
-</section>
+</div></div></section>
 
 <style>
 .welcome{position:relative}
@@ -105,8 +140,8 @@ p{margin:0}
 </style>
 <section class="band welcome center" id="welcome"><div class="wrap">
   <img class="seal" src="img/emblem-solid.png" alt="Bae's Classic 엠블럼">
-  <p class="label">Welcome</p>
-  <div class="thin"></div>
+  <p class="script">Bienvenue</p>
+  <svg class="flour" viewBox="0 0 240 24" aria-hidden="true"><g fill="none" stroke="#b8964e" stroke-width="1.2"><path d="M4 12 H92"/><path d="M148 12 H236"/><path d="M92 12 C104 2 112 2 120 12 C128 22 136 22 148 12"/><path d="M92 12 C104 22 112 22 120 12 C128 2 136 2 148 12"/></g><circle cx="120" cy="12" r="3" fill="#b8964e"/><circle cx="4" cy="12" r="2" fill="#b8964e"/><circle cx="236" cy="12" r="2" fill="#b8964e"/></svg>
   <p class="en">A Private Society<br>of Golf, Travel &amp; People</p>
   <h2>오래 머물고 싶은 모임이 있습니다</h2>
   <p class="lead">E.F.O.F.는 Everything For Our Future, 우리의 내일을 위한 모든 것이라는 이름의 골프 모임입니다. 열여섯 명의 회원이 해마다 가을이면 한자리에 모여 Bae's Classic Open을 치르고, 그 사이사이 함께 여행을 떠납니다. 이곳은 그 시간들을 정성껏 모셔 두는 곳입니다.</p>
@@ -243,7 +278,7 @@ p{margin:0}
 <section class="band hall" id="hall"><div class="wrap">
   <div>
     <img class="emb" src="img/emblem-solid.png" alt="Bae's Classic 엠블럼">
-    <p class="label">The Hall of Champions</p>
+    <p class="script" style="color:var(--brass2)">Hall of Champions</p>
     <h2 style="margin-top:16px">해마다 한 사람의 이름이<br>이 벽에 오릅니다</h2>
     <div class="recs"><div><b>6</b><span>역대 개인 챔피언</span></div><div><b>3</b><span>최다 우승 · 함영호</span></div><div><b>72</b><span>역대 최저타 · 함영호</span></div></div>
     <p class="sub">이튿날 개인 스트로크전의 우승자가 그해의 챔피언입니다. 이름이 오를 때마다 다음 해 핸디캡이 3타씩 늘어납니다. 이름 옆의 숫자는 그 우승으로 다음 해부터 더해진 핸디캡입니다.</p>
@@ -443,6 +478,7 @@ p{margin:0}
     <img src="img/emblem-solid.png" alt="Bae's Classic 엠블럼" style="display:block;width:clamp(108px,10vw,132px);height:auto;margin:26px auto 0;filter:drop-shadow(0 10px 20px rgba(27,26,23,.3))">
     <p class="xmark"><span>The 10th Classic</span><small>X · MMXXVII</small></p>
     <p class="arr">Arriving Autumn 2027</p>
+    <svg class="flour" viewBox="0 0 240 24" aria-hidden="true"><g fill="none" stroke="#b8964e" stroke-width="1.2"><path d="M4 12 H92"/><path d="M148 12 H236"/><path d="M92 12 C104 2 112 2 120 12 C128 22 136 22 148 12"/><path d="M92 12 C104 22 112 22 120 12 C128 2 136 2 148 12"/></g><circle cx="120" cy="12" r="3" fill="#b8964e"/><circle cx="4" cy="12" r="2" fill="#b8964e"/><circle cx="236" cy="12" r="2" fill="#b8964e"/></svg>
     <p class="dday" id="dday">날짜와 장소는 회원들의 뜻을 모아 정합니다</p>
     <h2 style="margin-top:18px">열 번째 가을, 열여섯 분의 자리를 준비합니다</h2>
     <p class="sub">제10회 Bae's Classic Open에 맞춰 이 공간을 완성합니다. 날짜와 장소는 회원들과 함께 정합니다. 그 전에, 처음 여섯 번의 대회 연도와 사진을 컨시어지에게 맡겨 주세요.</p>
