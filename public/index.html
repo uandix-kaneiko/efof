@@ -669,5 +669,67 @@ document.getElementById('trips').innerHTML = (TRIPS.length ? TRIPS.map(t => `<ar
   Array.from({length: Math.max(0, 3 - TRIPS.length)}, (_, i) => `<article class="trip empty"><p class="when">Journey ${TRIPS.length + i + 1}</p><h3>여행 기록을 기다립니다</h3><p>언제, 어디서, 어느 코스를 돌았는지와 사진 몇 장이면 충분합니다.</p><span class="tag">컨시어지에게 알려 주세요</span></article>`).join('');
 }
 </script>
+
+<style>
+/* ── 모바일: 하단 메뉴 · 가독성 · 터치 ── */
+a,button{-webkit-tap-highlight-color:rgba(168,132,62,.18);touch-action:manipulation}
+.tabbar,.sheet,.sheet-dim{display:none}
+@media(max-width:900px){
+  html{scroll-padding-top:72px}
+  body{padding-bottom:calc(68px + env(safe-area-inset-bottom));font-size:16.5px;line-height:1.85}
+  .menu-btn{display:none!important}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(16,38,29,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(227,201,138,.35);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;background:none;border:0;color:#cbbd9f;font:500 12px "Noto Sans KR",sans-serif;letter-spacing:.02em;text-decoration:none;border-radius:10px;cursor:pointer}
+  .tabbar svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .tabbar .on{color:#f0dca4}
+  .tabbar .on svg{stroke-width:2}
+  .tabbar a:active,.tabbar button:active{background:rgba(227,201,138,.12)}
+  .sheet-dim{position:fixed;inset:0;z-index:58;background:rgba(10,8,6,.45)}
+  .sheet{position:fixed;left:0;right:0;bottom:calc(66px + env(safe-area-inset-bottom));z-index:59;background:var(--stone);border-radius:18px 18px 0 0;padding:14px 20px 18px;box-shadow:0 -18px 40px -10px rgba(0,0,0,.35);transform:translateY(110%);transition:transform .28s ease}
+  .sheet.open{transform:none}
+  .sheet.open,.sheet-dim.open{display:block}
+  .sheet .grab{width:42px;height:4px;border-radius:4px;background:#d6c6a2;margin:0 auto 12px}
+  .sheet p{font-family:"Cinzel",serif;font-weight:600;font-size:11.5px;letter-spacing:.3em;color:#8a6a2e;margin:2px 0 8px}
+  .sheet nav{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+  .sheet nav a{display:flex;align-items:center;min-height:50px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:16px}
+  /* 가독성: 작은 글씨 최소 14px, 흐린 글씨 진하게 */
+  .label{font-size:12.5px!important;letter-spacing:.24em!important}
+  .hint,.note,.mood,.rnote,.cap2,.dday,.f,.el .f,.rr .t small,.recs span,.rbig span,.g span,.trow .lab,.trow .low,.ask span,.road li em,.bu .nm,.burden .bc,.gal figcaption span,.gal figcaption i{font-size:14px!important}
+  .rr.dim{opacity:.62}
+  .spec dt,.spec dd{font-size:15.5px}
+  p.lead,.welcome p.lead{font-size:16.5px}
+  /* 터치: 링크와 버튼을 손가락 크기로 */
+  .foot a{padding:10px 0;font-size:15px}
+  .lnk,.private,.lounge .tools a{display:inline-flex;align-items:center;min-height:44px}
+  .btn{min-height:52px}
+}
+</style>
+<nav class="tabbar" aria-label="하단 메뉴">
+  <a href="#welcome" data-s="top welcome house"><svg viewBox="0 0 24 24"><path d="M4 21V10a8 8 0 0 1 16 0v11M4 21h16M9 21v-6a3 3 0 0 1 6 0v6"/></svg>소개</a>
+  <a href="#classics" data-s="format classics"><svg viewBox="0 0 24 24"><path d="M6 21V3M6 4l11 3.5L6 11"/><path d="M3 21h9"/></svg>대회</a>
+  <a href="#hall" data-s="hall"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9.5 17h5"/></svg>챔피언</a>
+  <a href="#records" data-s="records"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 17v-5M12 17V7M17 17v-8"/></svg>기록실</a>
+  <button type="button" id="moreBtn" aria-expanded="false" aria-controls="sheet"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>전체</button>
+</nav>
+<div class="sheet-dim" id="sheetDim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="전체 메뉴"><div class="grab"></div><p>E.F.O.F. · Menu</p>
+  <nav><a href="#welcome">소개</a><a href="#house">이름과 문장</a><a href="#format">대회 방식</a><a href="#classics">대회</a><a href="#hall">명예의 전당</a><a href="#records">기록실</a><a href="#journey">여행</a><a href="#gallery">갤러리</a><a href="#lounge">멤버스 라운지</a><a href="#tenth">제10회</a><a href="tools/pairing.html">조 편성 도우미</a><a href="tools/scoreboard.html">대회 순위표</a></nav>
+</div>
+<script>
+(() => {
+  const sheet = document.getElementById('sheet'), dim = document.getElementById('sheetDim'), btn = document.getElementById('moreBtn');
+  const set = o => { sheet.classList.toggle('open', o); dim.classList.toggle('open', o); btn.setAttribute('aria-expanded', String(o)); btn.classList.toggle('on', o); };
+  btn.addEventListener('click', () => set(!sheet.classList.contains('open')));
+  dim.addEventListener('click', () => set(false));
+  sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+  const tabs = [...document.querySelectorAll('.tabbar a')];
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    tabs.forEach(t => t.classList.toggle('on', t.dataset.s.split(' ').includes(e.target.id)));
+  }), {rootMargin: '-45% 0px -50% 0px'});
+  document.querySelectorAll('section[id]').forEach(sec => io.observe(sec));
+})();
+</script>
 </body>
 </html>
