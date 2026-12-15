@@ -480,7 +480,7 @@ p{margin:0}
       <li>초대장과 현수막 원본<span>Archive</span></li>
     </ul>
     <div style="display:flex;align-items:flex-end;gap:14px"><img src="img/epo-caddie-round.svg" alt="캐디 마스터 에포" style="width:86px;height:auto;flex:none"><button class="btn" type="button" id="login" style="margin-bottom:18px">라운지 입장</button></div>
-    <p class="note" id="loginNote">회원 이메일 16개를 등록하는 대로 문이 열립니다.</p>
+    <p class="note" id="loginNote">등록된 이메일로 받은 인증번호가 열쇠입니다.</p>
     <p class="tools"><a href="tools/pairing.html">조 편성 도우미</a><a href="tools/scoreboard.html">대회 순위표</a></p>
   </div>
 </div></section>
@@ -598,7 +598,7 @@ document.getElementById('gal').innerHTML = G.map(([a, b, c, src, alt, lock]) => 
 
 /* 술 */
 
-document.getElementById('login').addEventListener('click', () => { document.getElementById('loginNote').textContent = '아직 준비 중입니다. 회원 등록이 끝나면 이 문으로 들어오시면 됩니다.'; });
+document.getElementById('login').addEventListener('click', () => { location.href = 'https://efof-members.uandix.workers.dev/'; });
 /* 휴대폰 메뉴 */
 const top = document.querySelector('header.top'), mb = document.querySelector('.menu-btn');
 mb.addEventListener('click', () => { const o = top.classList.toggle('open'); mb.setAttribute('aria-expanded', String(o)); mb.textContent = o ? '닫기' : '메뉴'; });
