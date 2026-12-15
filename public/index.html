@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>E.F.O.F. The Society</title>
+<title>E.F.O.F. · Bae's Classic Open</title>
 <meta name="description" content="골프, 여행 그리고 사람. 열여섯 명의 회원이 함께 쌓아 가는 E.F.O.F.와 Bae's Classic Open의 기념관.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="E.F.O.F.">
@@ -14,10 +14,12 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png">
-<link rel="apple-touch-icon" href="favicon.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#10261d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Bodoni+Moda:ital@0;1&family=Great+Vibes&family=Cinzel:wght@400;600&family=Cormorant:ital,wght@0,400;0,500;1,400&family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital@0;1&family=Great+Vibes&family=Cinzel:wght@400;600&family=Cormorant:ital,wght@0,400;0,500;1,400&family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE 최고급 리조트 호텔의 고요함 — 말은 적게, 여백은 넉넉히
    IDEA 회원제 프라이빗 호텔: 로비에서 환영받고, 스위트처럼 대회를 둘러보고, 객실 열쇠로 라운지에 들어간다
@@ -33,7 +35,7 @@ body{margin:0;background:var(--stone);color:var(--ink);font:300 16.5px/1.95 "Not
 h2,h3{font-family:"Nanum Myeongjo",serif;font-weight:400;letter-spacing:-.01em;line-height:1.35;margin:0;text-wrap:balance}
 h2{font-size:clamp(28px,3.4vw,40px)}
 p{margin:0}
-.it{font-family:"Italiana",serif;font-weight:400}
+.it{font-family:"Bodoni Moda",serif;font-weight:400}
 .label{font-family:"Cormorant",serif;font-size:14px;letter-spacing:.3em;text-transform:uppercase;color:var(--brass)}
 .band{padding:clamp(80px,11vw,160px) max(6vw,20px)}
 .wrap{max-width:1160px;margin:0 auto}
@@ -51,9 +53,14 @@ p{margin:0}
 .hero .frame{position:relative;padding:clamp(8px,1vw,14px);background:var(--gold);box-shadow:0 30px 60px -30px rgba(60,40,10,.55)}
 .hero .frame .inner{position:relative;height:min(74svh,700px);min-height:380px;overflow:hidden;border:2px solid #5e4820}
 .hero .cap{bottom:22px}
+.hmsg{position:absolute;left:0;right:0;bottom:clamp(26px,5vh,56px);text-align:center;color:#f8f1e4;text-shadow:0 2px 14px rgba(0,0,0,.55);padding:0 20px}
+.hmsg .hk{font-family:"Cinzel",serif;font-weight:600;font-size:clamp(10.5px,1vw,13px);letter-spacing:.38em;color:#fff1c8;text-shadow:0 1px 3px rgba(0,0,0,.8),0 0 18px rgba(0,0,0,.6)}
+.hmsg .ht{font-family:"Nanum Myeongjo",serif;font-weight:700;font-size:clamp(28px,4.2vw,54px);line-height:1.25;margin-top:12px}
+.hmsg .hs{font-family:"Cormorant",serif;font-style:italic;font-size:clamp(15px,1.5vw,19px);margin-top:12px;letter-spacing:.06em}
+.hmsg .hs b{font-family:"Cinzel",serif;font-style:normal;font-weight:600;color:#f0dca4;margin-right:10px;letter-spacing:.1em}
 .welcome .en,.it,.gal figcaption b,.tl h3,.day .big{font-family:"Bodoni Moda",serif!important}
 .welcome .en{font-size:clamp(36px,5vw,62px);letter-spacing:.01em}
-.label{font-family:"Bodoni Moda",serif;font-size:12.5px;letter-spacing:.34em}
+.label{font-family:"Cinzel",serif;font-size:12px;letter-spacing:.32em}
 .arch{padding:9px;background:var(--gold);box-shadow:0 30px 60px -30px rgba(60,40,10,.5)}
 .arch img{inset:9px!important;width:calc(100% - 18px)!important;height:calc(100% - 18px)!important;border-radius:999px 999px 0 0}
 .arch .veil{inset:9px;border-radius:999px 999px 0 0}
@@ -87,14 +94,15 @@ p{margin:0}
 .top nav a{color:var(--ink);text-decoration:none;font-size:14px;letter-spacing:.06em;padding:8px 0;white-space:nowrap;border-bottom:1px solid transparent}
 .top nav a:hover,.top nav a:focus-visible{border-color:var(--brass)}
 .mark{text-align:center;text-decoration:none;color:var(--ink);line-height:1}
-.mark b{display:block;font-family:"Italiana",serif;font-weight:400;font-size:30px;letter-spacing:.32em;padding-left:.32em}
+.mark b{display:block;font-family:"Bodoni Moda",serif;font-weight:400;font-size:30px;letter-spacing:.32em;padding-left:.32em}
 .mark b.ko{font-family:"Nanum Myeongjo",serif;font-weight:700;font-size:24px;letter-spacing:.08em;padding-left:.08em;white-space:nowrap}
-.mark img.lock{display:block;height:56px;width:auto;margin:0 auto;filter:drop-shadow(0 1px 1px rgba(60,40,10,.25))}
+.top .mark.brand::before{content:"E.F.O.F.  PRESENTS";display:block;font-family:"Cinzel",serif;font-weight:600;font-size:9.5px;letter-spacing:.4em;color:#8a6a2e;margin-bottom:3px;white-space:pre;padding-left:.42em}
+.mark img.lock{display:block;height:48px;width:auto;margin:0 auto;filter:drop-shadow(0 1px 1px rgba(60,40,10,.25))}
 .mark span{display:block;font-family:"Cormorant",serif;font-size:11.5px;letter-spacing:.34em;color:var(--brass);margin-top:6px;text-transform:uppercase}
 @media(max-width:640px){.hero .cap{display:none}}
 .menu-btn{display:none}
 .mnav{display:none}
-@media(max-width:900px){.mark img.lock{height:42px}.top .wrap{display:flex;justify-content:center;min-height:64px;position:relative}.top nav{display:none}.mark b.ko{font-size:19px}.menu-btn{display:block;position:absolute;right:0;top:50%;transform:translateY(-50%);background:none;border:1px solid var(--line);color:var(--ink);font:400 13.5px "Noto Sans KR",sans-serif;letter-spacing:.1em;padding:8px 14px;min-height:40px;cursor:pointer}.top.open .mnav{display:grid;grid-template-columns:1fr 1fr;position:absolute;left:-20px;right:-20px;top:100%;background:var(--stone);border-bottom:1px solid var(--line);padding:8px 24px 18px;box-shadow:0 20px 30px -20px rgba(42,34,29,.35)}.mnav a{color:var(--ink);text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}}
+@media(max-width:900px){.mark img.lock{height:36px}.top .mark.brand::before{font-size:8px;margin-bottom:2px}.top .wrap{display:flex;justify-content:center;min-height:64px;position:relative}.top nav{display:none}.mark b.ko{font-size:19px}.menu-btn{display:block;position:absolute;right:0;top:50%;transform:translateY(-50%);background:none;border:1px solid var(--line);color:var(--ink);font:400 13.5px "Noto Sans KR",sans-serif;letter-spacing:.1em;padding:8px 14px;min-height:40px;cursor:pointer}.top.open .mnav{display:grid;grid-template-columns:1fr 1fr;position:absolute;left:-20px;right:-20px;top:100%;background:var(--stone);border-bottom:1px solid var(--line);padding:8px 24px 18px;box-shadow:0 20px 30px -20px rgba(42,34,29,.35)}.mnav a{color:var(--ink);text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}}
 @media(max-width:420px){.mark b.ko{font-size:17px}.mark span{font-size:9.5px;letter-spacing:.22em}}
 </style>
 <header class="top"><div class="wrap">
@@ -102,7 +110,7 @@ p{margin:0}
   <nav aria-label="왼쪽 메뉴"><a href="#welcome">소개</a><a href="#classics">대회</a><a href="#hall">챔피언</a><a href="#records">기록실</a></nav>
   <a class="mark brand" href="#top" aria-label="Bae's Classic · 처음으로"><img class="lock" src="img/lockup-header.png" alt="Bae's Classic" width="532" height="180"></a>
   <nav aria-label="오른쪽 메뉴"><a href="#journey">여행</a><a href="#gallery">갤러리</a><a href="#lounge">라운지</a><a href="#tenth">제10회</a></nav>
-  <div class="mnav" id="mnav"><a href="#welcome">소개</a><a href="#format">대회 방식</a><a href="#classics">대회</a><a href="#hall">챔피언</a><a href="#records">기록실</a><a href="#journey">여행</a><a href="#gallery">갤러리</a><a href="#lounge">멤버스 라운지</a><a href="#tenth">제10회</a></div>
+  <div class="mnav" id="mnav"><a href="#welcome">소개</a><a href="#house">이름과 문장</a><a href="#format">대회 방식</a><a href="#classics">대회</a><a href="#hall">챔피언</a><a href="#records">기록실</a><a href="#journey">여행</a><a href="#gallery">갤러리</a><a href="#lounge">멤버스 라운지</a><a href="#tenth">제10회</a></div>
 </div></header>
 
 <style>
@@ -111,7 +119,7 @@ p{margin:0}
 .hero .crest{position:absolute;left:50%;bottom:clamp(18px,3vh,32px);transform:translateX(-50%);text-align:center;color:#f6efe4}
 .hero .crest img{position:static;width:clamp(78px,6.4vw,100px);height:auto;animation:none;filter:drop-shadow(0 6px 18px rgba(0,0,0,.55))}
 .hero .crest p{font-family:"Cormorant",serif;font-size:13px;letter-spacing:.3em;text-transform:uppercase;margin-top:10px;text-shadow:0 1px 8px rgba(0,0,0,.6);white-space:nowrap}
-.hero .shade{position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(27,26,23,.62))}
+.hero .shade{position:absolute;inset:auto 0 0 0;height:62%;background:linear-gradient(transparent,rgba(20,16,12,.72))}
 .hero .cap{position:absolute;left:max(6vw,20px);bottom:28px;color:#f6efe4;font-family:"Cormorant",serif;font-style:italic;font-size:17px;text-shadow:0 1px 8px rgba(0,0,0,.35)}
 .hero img.bg{animation:drift 24s ease-in-out infinite alternate}
 @keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.08)}}
@@ -119,15 +127,15 @@ p{margin:0}
 <section class="hero" id="top" aria-label="첫 화면"><div class="frame"><div class="inner">
   <img class="bg" src="img/hero.webp" alt="석회석 아치와 기둥 사이로 해 질 녘 골프 코스와 먼 산이 내다보이는 테라스" fetchpriority="high">
   <div class="shade" aria-hidden="true"></div>
-  <p class="cap">The Terrace, at dusk</p>
+  <div class="hmsg"><p class="hk">E.F.O.F. · Bae's Classic Open</p><p class="ht">아홉 번의 가을,<br>그리고 열 번째</p><p class="hs" id="heroD">The Tenth Classic · Autumn 2027</p></div>
 </div></div></section>
 
 <style>
-.welcome{position:relative}
+.welcome{position:relative;padding-bottom:clamp(64px,8vw,110px)}
 .seal{display:block;width:clamp(120px,11vw,150px);height:auto;margin:clamp(-8px,-1vw,0px) auto clamp(18px,2vw,26px);position:relative;z-index:2;filter:drop-shadow(0 12px 22px rgba(27,26,23,.38))}
 .welcome p.lead{max-width:640px;margin:28px auto 0;color:var(--sub);font-size:17px}
 .welcome h2{font-size:clamp(30px,4vw,46px)}
-.welcome .en{font-family:"Italiana",serif;font-size:clamp(40px,6vw,72px);line-height:1.05;margin-bottom:22px}
+.welcome .en{font-family:"Bodoni Moda",serif;font-size:clamp(40px,6vw,72px);line-height:1.05;margin-bottom:22px}
 .host{display:flex;align-items:center;justify-content:center;gap:18px;margin:clamp(36px,5vw,56px) auto 0;max-width:560px;text-align:left}
 .host img{width:96px;height:auto;flex:none}
 .host p{font-size:15px;color:var(--sub)}
@@ -156,6 +164,51 @@ p{margin:0}
 </div></section>
 
 <style>
+.house{background:var(--sand)}
+.house .top2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:48px 96px;align-items:center}
+.house .crest{width:min(100%,340px);height:auto;justify-self:center;filter:drop-shadow(0 18px 30px rgba(60,40,10,.3))}
+.pill3{border-top:1px solid var(--line)}
+.pill3 article{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:8px 28px;padding:22px 0;border-bottom:1px solid var(--line)}
+.pill3 .k{font-family:"Cinzel",serif;font-size:12px;letter-spacing:.28em;color:var(--brass);padding-top:6px}
+.pill3 h3{font-size:21px}
+.pill3 p{color:var(--sub);font-size:15.5px;margin-top:6px}
+.sym{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:14.5px;color:var(--ink)}
+.sym span b{font-family:"Nanum Myeongjo",serif;color:var(--brass);margin-right:6px}
+.trad{margin-top:clamp(56px,7vw,96px)}
+.trad .tl2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:22px}
+.trad article{padding:26px 22px 8px 0}
+.trad article+article{padding-left:22px;border-left:1px solid var(--line)}
+.trad .n{font-family:"Cormorant",serif;font-size:34px;color:var(--brass);line-height:1}
+.trad h4{font-family:"Nanum Myeongjo",serif;font-size:18px;margin:12px 0 8px}
+.trad p{font-size:14.5px;color:var(--sub)}
+@media(max-width:860px){.house .top2{grid-template-columns:minmax(0,1fr)}.trad .tl2{grid-template-columns:repeat(2,minmax(0,1fr))}.trad article:nth-child(3){border-left:0;padding-left:0}}
+@media(max-width:520px){.pill3 article{grid-template-columns:minmax(0,1fr)}.trad .tl2{grid-template-columns:minmax(0,1fr)}.trad article,.trad article+article{border-left:0;padding-left:0;border-bottom:1px solid var(--line);padding-bottom:20px}}
+</style>
+<section class="band house" id="house"><div class="wrap">
+  <div class="top2">
+    <img class="crest" src="img/emblem-devise.png" alt="Bae's Classic 엠블럼: 백합과 월계수, 아이언">
+    <div>
+      <p class="label">The House</p>
+      <h2 style="margin-top:16px">이름과 문장에 담긴 이야기</h2>
+      <div class="pill3" style="margin-top:28px">
+        <article><p class="k">The Name</p><div><h3>Bae's Classic Open</h3><p>모임을 이끌어 온 회장님의 성, '배'를 따서 지은 이름입니다. 한 사람의 이름을 걸고 시작한 대회가 해마다 같은 계절에 돌아오며 우리 모두의 고전이 되었습니다.</p></div></article>
+        <article><p class="k">The Crest</p><div><h3>백합, 월계수, 아이언</h3><div class="sym"><span><b>백합</b>품격과 전통</span><span><b>월계수</b>승리와 명예</span><span><b>아이언</b>함께 걷는 코스</span></div><p>유럽 명문가의 문장처럼, 우리가 지키고 싶은 것 세 가지를 한데 엮었습니다.</p></div></article>
+        <article><p class="k">The Society</p><div><h3>E.F.O.F.</h3><p>Everything For Our Future, 우리의 내일을 위한 모든 것. 대회를 여는 모임의 이름입니다.</p></div></article>
+      </div>
+    </div>
+  </div>
+  <div class="trad">
+    <p class="label">House Traditions</p>
+    <div class="tl2">
+      <article><span class="n">I</span><h4>가을의 약속</h4><p>해마다 가을, 1박 2일로 한자리에 모입니다.</p></article>
+      <article><span class="n">II</span><h4>둘이서, 그리고 혼자서</h4><p>첫날은 둘이 한 팀으로, 이튿날은 각자의 이름으로 칩니다.</p></article>
+      <article><span class="n">III</span><h4>챔피언의 짐</h4><p>우승할 때마다 다음 해부터 핸디캡이 3타씩 더해집니다.</p></article>
+      <article><span class="n">IV</span><h4>벽에 오르는 이름</h4><p>그해의 챔피언 이름은 명예의 전당에 영원히 남습니다.</p></article>
+    </div>
+  </div>
+</div></section>
+
+<style>
 .format{background:#f7f2ea}
 .format .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 80px;align-items:end;margin-bottom:clamp(40px,5vw,72px)}
 .format .head p{color:var(--sub)}
@@ -164,7 +217,7 @@ p{margin:0}
 .day+.day{padding-left:clamp(18px,2.6vw,36px)}
 .day:last-child{border-right:0;padding-right:0}
 .day .when{font-family:"Cormorant",serif;font-style:italic;font-size:20px;color:var(--brass)}
-.day .big{font-family:"Italiana",serif;font-size:clamp(40px,4.4vw,56px);line-height:1;margin:10px 0 18px}
+.day .big{font-family:"Bodoni Moda",serif;font-size:clamp(40px,4.4vw,56px);line-height:1;margin:10px 0 18px}
 .day h3{font-size:22px}
 .day p{color:var(--sub);margin-top:12px;font-size:15.5px}
 .day .tag{display:inline-block;margin-top:18px;font-size:13px;letter-spacing:.1em;color:var(--brass);border-bottom:1px solid var(--brass);padding-bottom:2px}
@@ -196,11 +249,10 @@ p{margin:0}
       <span class="tag">챔피언 보드에 이름이 오릅니다</span>
     </article>
     <article class="day rule">
-      <p class="when">The Champion's Rule</p>
+      <p class="when">The Champion's Burden</p>
       <div class="big">+3</div>
-      <h3>우승할 때마다 핸디캡 +3</h3>
+      <h3>챔피언의 짐, 우승할 때마다 +3</h3>
       <p>개인전 우승자는 다음 해 대회부터 핸디캡이 3타 늘어납니다. 우승할 때마다 3타씩 더해지고, 두 번 우승하면 6타가 됩니다. 잘 치는 사람만 계속 이기는 대회가 아니라, 열여섯 명 모두에게 우승의 기회가 돌아가게 하려는 우리만의 약속입니다.</p>
-      <div style="display:flex;align-items:center;gap:12px;margin-top:18px"><img src="img/epo-think.svg" alt="핸디캡을 계산하는 에포" style="width:78px;height:auto;flex:none;background:#efe9e0;border-radius:50%;padding:5px"><span class="tag" style="margin:0">Everything For Our Future</span></div>
     </article>
   </div>
 </div></section>
@@ -274,6 +326,14 @@ p{margin:0}
 .rr .t small{display:block;font-family:"Noto Sans KR",sans-serif;font-size:14px;color:#a99a84;margin-top:4px}
 .rr .r{font-size:14px;color:#cdbfa8;text-align:right}
 .rr.dim{opacity:.45}
+.burden{margin-top:30px}
+.burden h4{font-family:"Cinzel",serif;font-weight:400;font-size:12px;letter-spacing:.3em;color:var(--brass2);margin:0 0 6px}
+.burden .bc{font-size:13.5px;color:#a99a84;margin-bottom:14px}
+.bu{display:grid;grid-template-columns:5.2em minmax(0,1fr) 2.6em;gap:12px;align-items:center;padding:7px 0}
+.bu .nm{font-family:"Nanum Myeongjo",serif;font-size:15.5px}
+.bu .tr{height:10px;background:rgba(212,188,147,.14);position:relative}
+.bu .tr i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#8c6c2e,#f0dc9e)}
+.bu .v{font-family:"Cormorant",serif;font-size:19px;color:var(--brass2);text-align:right}
 @media(max-width:820px){.hall .wrap{grid-template-columns:minmax(0,1fr)}.rr{grid-template-columns:3.8em minmax(0,1fr)}.rr .r{grid-column:2;text-align:left}}
 </style>
 <section class="band hall" id="hall"><div class="wrap">
@@ -283,7 +343,7 @@ p{margin:0}
     <h2 style="margin-top:16px">해마다 한 사람의 이름이<br>이 벽에 오릅니다</h2>
     <div class="recs"><div><b>6</b><span>역대 개인 챔피언</span></div><div><b>3</b><span>최다 우승 · 함영호</span></div><div><b>72</b><span>역대 최저타 · 함영호</span></div></div>
     <p class="sub">이튿날 개인 스트로크전의 우승자가 그해의 챔피언입니다. 이름이 오를 때마다 다음 해 핸디캡이 3타씩 늘어납니다. 이름 옆의 숫자는 그 우승으로 다음 해부터 더해진 핸디캡입니다.</p>
-    <div style="display:flex;align-items:center;gap:14px;margin-top:26px"><img src="img/epo-cheer.svg" alt="우승을 축하하는 에포" style="width:96px;height:auto;flex:none;background:#efe9e0;border-radius:50%;padding:6px"><p style="color:#c4b892;font-size:15px">"축하드립니다! 내년부터는 핸디캡 +3입니다."</p></div>
+    <div class="burden" id="burden"></div>
   </div>
   <div class="roll" id="roll"></div>
 </div></section>
@@ -368,7 +428,7 @@ p{margin:0}
 .gal figure{margin:0}
 .gal .arch{max-width:none;aspect-ratio:3/4.2}
 .gal figcaption{text-align:center;margin-top:20px}
-.gal figcaption b{display:block;font-family:"Italiana",serif;font-weight:400;font-size:24px;letter-spacing:.04em}
+.gal figcaption b{display:block;font-family:"Bodoni Moda",serif;font-weight:400;font-size:24px;letter-spacing:.04em}
 .gal figcaption span{font-size:14px;color:var(--sub)}
 .gal figcaption i{display:block;font-style:normal;font-size:13px;color:var(--brass);letter-spacing:.1em;margin-top:2px}
 @media(max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -377,13 +437,14 @@ p{margin:0}
   <p class="label">The Gallery</p>
   <h2 style="margin-top:16px">네 개의 방, 그날의 빛</h2>
   <p style="color:var(--sub);max-width:600px;margin:22px auto 0">실제 사진이 도착하면 방마다 걸어 둡니다. 사람이 담긴 사진은 회원만 들어오는 방에 둡니다.</p><p class="mood">지금 걸린 사진은 분위기 연출 이미지입니다.</p>
-  <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-top:22px"><img src="img/epo-bunker.svg" alt="벙커에 빠져 놀란 에포" style="width:84px;height:auto"><p style="font-size:15px;color:var(--sub);text-align:left">"앗, 벙커! 이런 장면도 빠짐없이 걸어 둘게요."</p></div>
   <div class="gal" id="gal"></div>
 </div></section>
 
 <style>
 .lounge{background:var(--esp2);color:#ece2d2}
 .lounge .label{color:var(--brass2)}
+.lounge .tools{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:22px}
+.lounge .tools a{color:var(--brass2);font-size:14px;letter-spacing:.08em;text-decoration:none;border-bottom:1px solid rgba(227,201,138,.5);padding-bottom:2px}
 .lounge .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 96px;align-items:center}
 .key{width:100%;max-width:340px;height:auto;display:block;margin:0 auto}
 .lounge p.sub{color:#b9ab97;margin-top:22px}
@@ -420,6 +481,7 @@ p{margin:0}
     </ul>
     <div style="display:flex;align-items:flex-end;gap:14px"><img src="img/epo-wink.svg" alt="윙크하는 에포" style="width:78px;height:auto;flex:none"><button class="btn" type="button" id="login" style="margin-bottom:18px">라운지 입장</button></div>
     <p class="note" id="loginNote">회원 이메일 16개를 등록하는 대로 문이 열립니다.</p>
+    <p class="tools"><a href="tools/pairing.html">조 편성 도우미</a><a href="tools/scoreboard.html">대회 순위표</a></p>
   </div>
 </div></section>
 
@@ -428,7 +490,7 @@ p{margin:0}
 .card{max-width:880px;margin:0 auto;background:#faf6ef;border:1px solid var(--line);padding:clamp(40px,6vw,80px) clamp(24px,6vw,80px);text-align:center;position:relative}
 .card::before{content:"";position:absolute;inset:12px;border:1px solid var(--brass);opacity:.5;pointer-events:none}
 .card .x{font-family:"Cormorant",serif;font-size:clamp(88px,12vw,140px);line-height:.85;color:var(--brass)}
-.card .arr{font-family:"Italiana",serif;font-size:clamp(22px,2.6vw,30px);letter-spacing:.12em;margin-top:18px}
+.card .arr{font-family:"Bodoni Moda",serif;font-size:clamp(22px,2.6vw,30px);letter-spacing:.12em;margin-top:18px}
 .card p.sub{color:var(--sub);max-width:560px;margin:22px auto 0}
 .ask{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:38px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}
 .ask div{padding:22px 10px;border-left:1px solid var(--line)}
@@ -442,6 +504,12 @@ p{margin:0}
 .dday{font-size:14.5px;color:var(--sub);margin-top:8px;letter-spacing:.04em}
 .dday b{font-family:"Cormorant",serif;font-weight:500;font-size:26px;color:var(--brass);margin-right:6px}
 .card .note{color:var(--sub)}
+.road{margin:34px auto 6px;max-width:520px;text-align:left}
+.road .label{text-align:center}
+.road ol{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--line)}
+.road li{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.road li b{font-family:"Cormorant",serif;font-weight:500;font-size:20px;color:var(--brass)}
+.road li em{font-style:normal;font-size:13px;color:var(--sub);white-space:nowrap}
 @media(max-width:640px){.ask{grid-template-columns:minmax(0,1fr)}.ask div{border-left:0;border-top:1px solid var(--line)}.ask div:first-child{border-top:0}}
 </style>
 <section class="band tenth" id="tenth">
@@ -454,12 +522,18 @@ p{margin:0}
     <p class="dday" id="dday">날짜와 장소는 회원들의 뜻을 모아 정합니다</p>
     <h2 style="margin-top:18px">열 번째 가을, 열여섯 분의 자리를 준비합니다</h2>
     <p class="sub">제10회 Bae's Classic Open에 맞춰 이 공간을 완성합니다. 날짜와 장소는 회원들과 함께 정합니다. 그 전에, 처음 여섯 번의 대회 연도와 사진을 컨시어지에게 맡겨 주세요.</p>
+    <div class="road"><p class="label">Road to X</p><ol>
+      <li><b>I</b><span>날짜와 장소 정하기</span><em>의견을 모으는 중</em></li>
+      <li><b>II</b><span>초대장 발송</span><em>준비 중</em></li>
+      <li><b>III</b><span>참가 신청과 조 편성</span><em>준비 중</em></li>
+      <li><b>IV</b><span>제10회 Bae's Classic Open</span><em>2027 가을</em></li>
+    </ol></div>
     <div class="ask">
       <div><b>그날의 기록</b><span>제1~6회가 열린 해와 날짜</span></div>
       <div><b>사진과 영상</b><span>휴대폰 속 원본 그대로</span></div>
       <div><b>간직한 물건</b><span>현수막, 초대장, 스코어카드</span></div>
     </div>
-    <div style="display:flex;align-items:flex-end;justify-content:center;gap:14px;margin-top:30px"><img src="img/epo-smile.svg" alt="" style="width:80px;height:auto"><button class="btn" type="button" id="tip" style="margin:0 0 18px">컨시어지 에포에게 맡기기</button></div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin-top:30px"><button class="btn" type="button" id="tip" style="margin:0">컨시어지 에포에게 맡기기</button><button class="btn" type="button" id="ics" hidden style="margin:0">캘린더에 추가</button></div>
     <p class="note" id="tipNote" hidden></p>
     <a class="btn" id="rsvp" href="#" hidden style="margin-top:14px">제10회 참가 신청</a>
   </div>
@@ -477,8 +551,8 @@ p{margin:0}
 </style>
 <footer class="foot"><div class="wrap">
   <div><img src="img/emblem-devise-sm.png" alt="" style="width:72px;height:auto;display:block;margin-bottom:18px"><a class="mark" href="#top"><b>E.F.O.F.</b><span>Everything For Our Future</span></a><p style="margin-top:22px;max-width:34ch">골프, 여행, 그리고 사람. 열여섯 명의 회원이 함께 쌓아 가는 프라이빗 소사이어티.</p></div>
-  <div><h4>Explore</h4><a href="#welcome">소개</a><a href="#format">대회 방식</a><a href="#classics">대회</a><a href="#hall">챔피언</a><a href="#records">기록실</a><a href="#journey">여행</a><a href="#gallery">갤러리</a></div>
-  <div><h4>Members</h4><a href="#lounge">멤버스 라운지</a><a href="#tenth">제10회 안내</a><a href="#tenth">기록 맡기기</a></div>
+  <div><h4>Explore</h4><a href="#welcome">소개</a><a href="#house">이름과 문장</a><a href="#format">대회 방식</a><a href="#classics">대회</a><a href="#hall">챔피언</a><a href="#records">기록실</a><a href="#journey">여행</a><a href="#gallery">갤러리</a></div>
+  <div><h4>Members</h4><a href="#lounge">멤버스 라운지</a><a href="#tenth">제10회 안내</a><a href="#tenth">기록 맡기기</a><a href="tools/pairing.html">조 편성 도우미</a><a href="tools/scoreboard.html">대회 순위표</a></div>
   <div class="base"><span>© 2026 E.F.O.F. All rights reserved.</span><span style="font-family:Cormorant,serif;font-style:italic;font-size:16px">Golf · Travel · People</span></div>
 </div></footer>
 
@@ -513,6 +587,16 @@ const C = [
 ];
 document.getElementById('roll').innerHTML = C.map(([y, rn, t, en, r, dim]) => `<div class="rr${dim ? ' dim' : ''}"><span class="y">${y || rn}</span><span class="t">${t}<small>${en}</small></span><span class="r">${r}</span></div>`).join('');
 
+/* 챔피언의 짐: 우승 1회마다 +3, 누적 */
+(() => {
+  const tally = {};
+  C.forEach(([, , name, , , dim]) => { if (!dim && name !== '—') tally[name] = (tally[name] || 0) + 3; });
+  const rows = Object.entries(tally).sort((a, b) => b[1] - a[1]);
+  const max = Math.max(...rows.map(r => r[1]));
+  document.getElementById('burden').innerHTML = '<h4>The Champion\'s Burden</h4><p class="bc">지금까지 쌓인 챔피언의 짐 · 우승 한 번에 +3</p>' +
+    rows.map(([n, v]) => `<div class="bu"><span class="nm">${n}</span><span class="tr"><i style="width:${(v / max * 100).toFixed(0)}%"></i></span><span class="v">+${v}</span></div>`).join('');
+})();
+
 /* 갤러리 */
 const G = [
   ['The Fairway','우리가 걸었던 코스','누구나 감상','img/g-fairway.webp','이른 아침빛이 드는 페어웨이와 벙커',0],
@@ -546,6 +630,18 @@ if (CONFIG.tenthDate) {
   const day = new Date(Y, M - 1, D), now = new Date(); now.setHours(0, 0, 0, 0);
   const left = Math.round((day - now) / 864e5);
   document.getElementById('dday').innerHTML = (left > 0 ? `<b>D-${left}</b>` : left === 0 ? '<b>D-DAY</b>' : '') + `${Y}년 ${M}월 ${D}일${CONFIG.tenthPlace ? ' · ' + CONFIG.tenthPlace : ''}`;
+}
+if (CONFIG.tenthDate) {
+  const [Y, M, D] = CONFIG.tenthDate.split('-').map(Number);
+  const day = new Date(Y, M - 1, D), now = new Date(); now.setHours(0, 0, 0, 0);
+  const left = Math.round((day - now) / 864e5);
+  if (left >= 0) document.getElementById('heroD').innerHTML = `<b>${left ? 'D-' + left : 'D-DAY'}</b>The Tenth Classic · ${Y}.${M}.${D}`;
+  const ics = document.getElementById('ics'); ics.hidden = false;
+  ics.addEventListener('click', () => {
+    const pad = n => String(n).padStart(2, '0'), d1 = `${Y}${pad(M)}${pad(D)}`, e = new Date(Y, M - 1, D + 2), d2 = `${e.getFullYear()}${pad(e.getMonth() + 1)}${pad(e.getDate())}`;
+    const txt = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//EFOF//Baes Classic//KO','BEGIN:VEVENT',`UID:baes-classic-x-${d1}@efof`,`DTSTAMP:${d1}T000000Z`,`DTSTART;VALUE=DATE:${d1}`,`DTEND;VALUE=DATE:${d2}`,"SUMMARY:제10회 Bae's Classic Open",`LOCATION:${CONFIG.tenthPlace || ''}`,'DESCRIPTION:E.F.O.F. 1박 2일 · 첫날 베스트볼\\, 둘째 날 스트로크전','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], {type: 'text/calendar'})); a.download = 'baes-classic-x.ics'; a.click();
+  });
 }
 if (CONFIG.rsvpUrl) { const r = document.getElementById('rsvp'); r.href = CONFIG.rsvpUrl; r.target = '_blank'; r.rel = 'noopener'; r.hidden = false; }
 

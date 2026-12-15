@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#10261d">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital@0;1&family=Cinzel:wght@400;600&family=Cormorant:ital,wght@0,400;0,500;1,400&family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--stone:#f7f2e8;--sand:#efe6d3;--esp:#10261d;--brass:#a8843e;--brass2:#e3c98a;--ink:#2b241c;--sub:#76654d;--line:#dccba3}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--stone);color:var(--ink);font:300 16px/1.75 "Noto Sans KR",sans-serif}
+header{background:var(--esp);color:#ece2d2;padding:22px max(5vw,18px);display:flex;align-items:center;justify-content:space-between;gap:16px}
+header a{color:var(--brass2);text-decoration:none;font-size:14px;letter-spacing:.06em;white-space:nowrap}
+header img{height:40px;width:auto;display:block}
+main{max-width:980px;margin:0 auto;padding:clamp(36px,6vw,72px) max(5vw,18px) 80px}
+.label{font-family:"Cinzel",serif;font-size:12px;letter-spacing:.32em;color:var(--brass);text-transform:uppercase;margin:0}
+h1{font-family:"Nanum Myeongjo",serif;font-weight:700;font-size:clamp(28px,4vw,40px);line-height:1.3;margin:14px 0 8px}
+p.lead{color:var(--sub);margin:0 0 28px;max-width:640px}
+textarea,input{font:inherit;font-weight:400;color:var(--ink);background:#fffdf8;border:1px solid var(--line);padding:10px 12px;width:100%}
+textarea{min-height:260px;line-height:1.7}
+button{font:500 14.5px "Noto Sans KR",sans-serif;letter-spacing:.08em;padding:12px 22px;border:1px solid var(--ink);background:var(--ink);color:#f3ead8;cursor:pointer;min-height:44px}
+button.ghost{background:transparent;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.hint{font-size:13.5px;color:var(--sub)}
+.card{background:#fffdf8;border:1px solid var(--line);padding:20px 22px}
+.num{font-family:"Cormorant",serif;font-weight:500}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-family:"Cinzel",serif;font-weight:400;font-size:11.5px;letter-spacing:.2em;color:var(--brass);text-align:left;padding:10px 8px;border-bottom:1px solid var(--ink)}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td input{padding:7px 8px;text-align:center}
+.ok{color:#2f6b45;font-size:14px}
+</style>
+<title>조 편성 도우미 · E.F.O.F.</title>
+<style>
+.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:22px}
+.grp h3{font-family:"Cinzel",serif;font-weight:400;font-size:13px;letter-spacing:.24em;color:var(--brass);margin:0 0 10px}
+.tm{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.tm span:last-child{color:var(--sub);white-space:nowrap}
+</style>
+</head>
+<body>
+<header><a href="../" style="display:flex;align-items:center;gap:12px;color:#ece2d2"><img src="../img/mark.png" alt=""><span style="font-family:Cinzel,serif;font-weight:600;font-size:17px;letter-spacing:.14em">BAE'S CLASSIC</span></a><a href="../#lounge">← 라운지로</a></header>
+<main>
+  <p class="label">Day One · Best Ball Pairings</p>
+  <h1>조 편성 도우미</h1>
+  <p class="lead">한 줄에 한 명씩 이름과 기준 타수(최근 평균 타수나 핸디캡)를 적어 주세요. 잘 치는 사람과 덜 치는 사람을 한 팀으로 묶어, 팀끼리 실력이 고르게 맞춰지도록 2인 1조를 짜고, 두 팀씩 한 조(4명)로 묶습니다.</p>
+  <textarea id="src" placeholder="홍길동 85&#10;김철수 92&#10;이영희 88&#10;..."></textarea>
+  <p class="hint">입력한 명단은 이 기기에만 저장됩니다. 숫자가 없으면 90타로 봅니다.</p>
+  <div class="row"><button id="go">균형 맞춰 짜기</button><button class="ghost" id="mix">한 번 더 섞기</button><button class="ghost" id="copy">결과 복사</button></div>
+  <p class="ok" id="msg" hidden></p>
+  <div class="teams" id="out"></div>
+</main>
+<script>
+const $ = id => document.getElementById(id), KEY = 'efof-pairing';
+try { $('src').value = localStorage.getItem(KEY) || ''; } catch (e) {}
+function parse() {
+  return $('src').value.split('\n').map(l => l.trim()).filter(Boolean).map(l => {
+    const m = l.match(/^(.*?)[\s,]+(\d+(?:\.\d+)?)\s*$/);
+    return m ? {n: m[1].trim(), v: +m[2]} : {n: l, v: 90};
+  });
+}
+let last = '';
+function build(shuffle) {
+  try { localStorage.setItem(KEY, $('src').value); } catch (e) {}
+  const p = parse().sort((a, b) => a.v - b.v);
+  if (p.length < 2) { $('out').innerHTML = '<p class="hint">두 명 이상 적어 주세요.</p>'; return; }
+  const half = Math.floor(p.length / 2), top = p.slice(0, half), low = p.slice(p.length - half).reverse(), solo = p.length % 2 ? p[half] : null;
+  if (shuffle) {  /* 실력이 비슷한 사람끼리(두 명씩 묶음 안에서)만 자리를 바꿔 균형은 유지 */
+    for (let i = 0; i + 1 < low.length; i += 2) if (Math.random() < .5) [low[i], low[i + 1]] = [low[i + 1], low[i]];
+    for (let i = 0; i + 1 < top.length; i += 2) if (Math.random() < .5) [top[i], top[i + 1]] = [top[i + 1], top[i]];
+  }
+  const teams = top.map((a, i) => ({a, b: low[i], s: a.v + low[i].v})).sort((x, y) => x.s - y.s);
+  const groups = [];
+  for (let i = 0, j = teams.length - 1; i <= j; i++, j--) groups.push(i === j ? [teams[i]] : [teams[i], teams[j]]);
+  const avg = teams.reduce((t, x) => t + x.s, 0) / teams.length;
+  $('out').innerHTML = groups.map((g, k) => `<div class="card grp"><h3>${k + 1}조</h3>${g.map(t => `<div class="tm"><span>${t.a.n} · ${t.b.n}</span><span class="num">${t.s}</span></div>`).join('')}</div>`).join('') +
+    (solo ? `<div class="card grp"><h3>남는 한 명</h3><div class="tm"><span>${solo.n}</span><span class="num">${solo.v}</span></div></div>` : '') +
+    `<p class="hint" style="grid-column:1/-1">팀 합계 평균 ${avg.toFixed(1)} · 가장 큰 차이 ${(teams[teams.length - 1].s - teams[0].s).toFixed(1)}</p>`;
+  last = groups.map((g, k) => `${k + 1}조: ` + g.map(t => `${t.a.n}·${t.b.n}`).join(' / ')).join('\n') + (solo ? `\n남는 한 명: ${solo.n}` : '');
+}
+$('go').onclick = () => build(false);
+$('mix').onclick = () => build(true);
+$('copy').onclick = async () => {
+  if (!last) build(false);
+  const text = "제10회 Bae's Classic · 첫날 베스트볼 조 편성\n" + last;
+  try { await navigator.clipboard.writeText(text); $('msg').textContent = '복사했습니다. 단체방에 붙여 넣으세요.'; }
+  catch (e) { $('msg').textContent = text; }
+  $('msg').hidden = false;
+};
+</script>
+</body>
+</html>

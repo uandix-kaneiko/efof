@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#10261d">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital@0;1&family=Cinzel:wght@400;600&family=Cormorant:ital,wght@0,400;0,500;1,400&family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--stone:#f7f2e8;--sand:#efe6d3;--esp:#10261d;--brass:#a8843e;--brass2:#e3c98a;--ink:#2b241c;--sub:#76654d;--line:#dccba3}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--stone);color:var(--ink);font:300 16px/1.75 "Noto Sans KR",sans-serif}
+header{background:var(--esp);color:#ece2d2;padding:22px max(5vw,18px);display:flex;align-items:center;justify-content:space-between;gap:16px}
+header a{color:var(--brass2);text-decoration:none;font-size:14px;letter-spacing:.06em;white-space:nowrap}
+header img{height:40px;width:auto;display:block}
+main{max-width:980px;margin:0 auto;padding:clamp(36px,6vw,72px) max(5vw,18px) 80px}
+.label{font-family:"Cinzel",serif;font-size:12px;letter-spacing:.32em;color:var(--brass);text-transform:uppercase;margin:0}
+h1{font-family:"Nanum Myeongjo",serif;font-weight:700;font-size:clamp(28px,4vw,40px);line-height:1.3;margin:14px 0 8px}
+p.lead{color:var(--sub);margin:0 0 28px;max-width:640px}
+textarea,input{font:inherit;font-weight:400;color:var(--ink);background:#fffdf8;border:1px solid var(--line);padding:10px 12px;width:100%}
+textarea{min-height:260px;line-height:1.7}
+button{font:500 14.5px "Noto Sans KR",sans-serif;letter-spacing:.08em;padding:12px 22px;border:1px solid var(--ink);background:var(--ink);color:#f3ead8;cursor:pointer;min-height:44px}
+button.ghost{background:transparent;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.hint{font-size:13.5px;color:var(--sub)}
+.card{background:#fffdf8;border:1px solid var(--line);padding:20px 22px}
+.num{font-family:"Cormorant",serif;font-weight:500}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-family:"Cinzel",serif;font-weight:400;font-size:11.5px;letter-spacing:.2em;color:var(--brass);text-align:left;padding:10px 8px;border-bottom:1px solid var(--ink)}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td input{padding:7px 8px;text-align:center}
+.ok{color:#2f6b45;font-size:14px}
+</style>
+<title>대회 순위표 · E.F.O.F.</title>
+<style>
+.board td:first-child{font-family:"Cormorant",serif;font-size:22px;color:var(--brass);width:3em}
+.board .nm{font-family:"Nanum Myeongjo",serif;font-size:16px}
+.board .fin{font-family:"Cormorant",serif;font-size:22px;font-weight:500;text-align:right}
+.board input{width:5.2em}
+.board tr.lead td{background:#f3ead4}
+.tie{font-size:12px;color:var(--brass);margin-left:6px}
+@media(max-width:560px){.board th:nth-child(4),.board td:nth-child(4){display:none}}
+</style>
+</head>
+<body>
+<header><a href="../" style="display:flex;align-items:center;gap:12px;color:#ece2d2"><img src="../img/mark.png" alt=""><span style="font-family:Cinzel,serif;font-weight:600;font-size:17px;letter-spacing:.14em">BAE'S CLASSIC</span></a><a href="../#lounge">← 라운지로</a></header>
+<main>
+  <p class="label">Day Two · Stroke Play</p>
+  <h1>대회 순위표</h1>
+  <p class="lead">둘째 날 개인 스트로크전의 순위를 계산합니다. 기록 담당 한 분이 이 화면에 타수를 입력하면, 챔피언의 짐(우승 한 번에 +3)을 더한 최종 타수로 순위가 바로 정리됩니다.</p>
+  <details class="card" id="setup"><summary style="cursor:pointer;font-weight:500">참가자 명단 넣기</summary>
+    <p class="hint" style="margin-top:10px">한 줄에 한 명. 이름 뒤에 가산 타수를 적을 수 있습니다(예: 함영호 9). 지금까지의 챔피언은 자동으로 채워집니다.</p>
+    <textarea id="names" style="min-height:200px"></textarea>
+    <div class="row"><button id="apply">명단 적용</button></div>
+  </details>
+  <table class="board" style="margin-top:26px"><thead><tr><th>순위</th><th>이름</th><th>타수</th><th>가산</th><th style="text-align:right">최종</th></tr></thead><tbody id="tb"></tbody></table>
+  <div class="row" style="margin-top:22px"><button id="copy">결과 복사</button><button class="ghost" id="reset">타수 지우기</button></div>
+  <p class="ok" id="msg" hidden></p>
+  <p class="hint">기록은 이 기기에만 저장됩니다. 여러 사람이 동시에 입력하는 실시간 공유는 저장 공간을 연결한 뒤 켤 수 있습니다.</p>
+</main>
+<script>
+const $ = id => document.getElementById(id), KEY = 'efof-board';
+const BURDEN = {'함영호': 9, '최익락': 3, '김민규': 3, '윤홍준': 3, '배영삼': 3, '안상규': 3};  /* 제9회까지의 우승 기준 */
+let st = {players: []};
+try { st = JSON.parse(localStorage.getItem(KEY)) || st; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+function fromText(t) {
+  const old = Object.fromEntries(st.players.map(p => [p.n, p]));
+  st.players = t.split('\n').map(l => l.trim()).filter(Boolean).map(l => {
+    const m = l.match(/^(.*?)[\s,]+(\d+)\s*$/), n = (m ? m[1] : l).trim();
+    return {n, add: m ? +m[2] : (BURDEN[n] || 0), g: old[n] ? old[n].g : ''};
+  });
+  save(); render();
+}
+function render() {
+  const rows = st.players.map((p, i) => ({...p, i, f: p.g === '' ? null : +p.g + p.add}));
+  const done = rows.filter(r => r.f !== null).sort((a, b) => a.f - b.f), wait = rows.filter(r => r.f === null);
+  let rank = 0, prev = null;
+  const ranked = done.map((r, k) => { if (r.f !== prev) rank = k + 1; prev = r.f; return {...r, rank, tie: done.filter(x => x.f === r.f).length > 1}; });
+  $('tb').innerHTML = [...ranked, ...wait].map(r => `<tr class="${r.rank === 1 ? 'lead' : ''}"><td>${r.rank || '·'}</td><td class="nm">${r.n}${r.tie ? '<span class="tie">동타</span>' : ''}</td><td><input inputmode="numeric" data-i="${r.i}" value="${r.g}" aria-label="${r.n} 타수"></td><td class="num">${r.add ? '+' + r.add : '—'}</td><td class="fin">${r.f ?? ''}</td></tr>`).join('') ||
+    '<tr><td colspan="5" class="hint">위의 "참가자 명단 넣기"에서 명단을 적용해 주세요.</td></tr>';
+  $('tb').querySelectorAll('input').forEach(inp => inp.addEventListener('change', e => {
+    const v = e.target.value.replace(/\D/g, ''); st.players[+e.target.dataset.i].g = v === '' ? '' : +v; save(); render();
+  }));
+  $('names').value = st.players.map(p => `${p.n}${p.add ? ' ' + p.add : ''}`).join('\n');
+  if (!st.players.length) $('setup').open = true;
+}
+$('apply').onclick = () => fromText($('names').value);
+$('reset').onclick = () => { if (st.players.some(p => p.g !== '')) { st.players.forEach(p => p.g = ''); save(); render(); } };
+$('copy').onclick = async () => {
+  const rows = [...$('tb').querySelectorAll('tr')].map(tr => [...tr.children].map(td => td.querySelector('input') ? td.querySelector('input').value : td.textContent));
+  const text = "Bae's Classic · 둘째 날 순위\n" + rows.filter(r => r[4]).map(r => `${r[0]}위 ${r[1]} ${r[4]}타 (실타 ${r[2]}${r[3] !== '—' ? ', 가산 ' + r[3] : ''})`).join('\n');
+  try { await navigator.clipboard.writeText(text); $('msg').textContent = '복사했습니다. 단체방에 붙여 넣으세요.'; } catch (e) { $('msg').textContent = text; }
+  $('msg').hidden = false;
+};
+render();
+</script>
+</body>
+</html>
