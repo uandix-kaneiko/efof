@@ -239,7 +239,7 @@ p{margin:0}
       <div class="big">Best Ball</div>
       <h3>2인 1조 베스트볼</h3>
       <p>두 사람이 한 조가 되어 각자 공을 치고, 홀마다 둘 중 더 좋은 점수를 팀 점수로 삼습니다. 한 사람이 흔들리면 다른 한 사람이 받쳐 주는 날입니다.</p>
-      <span class="tag">제9회 베스트볼 69타 (−3)</span>
+      <span class="tag">홀마다 더 좋은 점수가 팀 점수</span>
     </article>
     <article class="day">
       <p class="when">Day Two</p>
@@ -326,6 +326,9 @@ p{margin:0}
 .rr .t small{display:block;font-family:"Noto Sans KR",sans-serif;font-size:14px;color:#a99a84;margin-top:4px}
 .rr .r{font-size:14px;color:#cdbfa8;text-align:right}
 .rr.dim{opacity:.45}
+.rr .seal{display:inline-block;font-family:"Cinzel",serif;font-size:11.5px;letter-spacing:.24em;color:var(--brass2);border:1px solid rgba(227,201,138,.45);padding:3px 10px}
+.sealed{display:flex;gap:12px;align-items:flex-start;margin-top:26px;color:#d3c6ad;font-size:15px}
+.lk{flex:none;width:20px;height:20px;fill:none;stroke:var(--brass2);stroke-width:1.6;margin-top:4px}
 .burden{margin-top:30px}
 .burden h4{font-family:"Cinzel",serif;font-weight:400;font-size:12px;letter-spacing:.3em;color:var(--brass2);margin:0 0 6px}
 .burden .bc{font-size:13.5px;color:#a99a84;margin-bottom:14px}
@@ -341,9 +344,9 @@ p{margin:0}
     <img class="emb" src="img/emblem-devise-sm.png" alt="Bae's Classic 엠블럼">
     <p class="script" style="color:var(--brass2)">Hall of Champions</p>
     <h2 style="margin-top:16px">해마다 한 사람의 이름이<br>이 벽에 오릅니다</h2>
-    <div class="recs"><div><b>6</b><span>역대 개인 챔피언</span></div><div><b>3</b><span>최다 우승 · 함영호</span></div><div><b>72</b><span>역대 최저타 · 함영호</span></div></div>
-    <p class="sub">이튿날 개인 스트로크전의 우승자가 그해의 챔피언입니다. 이름이 오를 때마다 다음 해 핸디캡이 3타씩 늘어납니다. 이름 옆의 숫자는 그 우승으로 다음 해부터 더해진 핸디캡입니다.</p>
-    <div class="burden" id="burden"></div>
+    <div class="recs"><div><b>6</b><span>역대 개인 챔피언</span></div><div><b>3</b><span>한 사람의 최다 우승</span></div><div><b>IX</b><span>지금까지의 대회</span></div></div>
+    <p class="sub">이튿날 개인 스트로크전의 우승자가 그해의 챔피언입니다. 이름이 오를 때마다 다음 해부터 핸디캡이 3타씩 늘어납니다.</p>
+    <p class="sealed"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>챔피언의 이름과 우승 타수, 누가 몇 타의 짐을 지고 있는지는 멤버스 라운지에서 공개합니다.</p>
   </div>
   <div class="roll" id="roll"></div>
 </div></section>
@@ -372,32 +375,29 @@ p{margin:0}
 .ever{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .ever li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px}
 .ever li span{font-family:"Cormorant",serif;font-size:17px;color:var(--brass)}
+.vault{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:start;margin-top:clamp(36px,5vw,56px);padding:clamp(26px,3.4vw,40px);background:var(--esp);color:#ece2d2}
+.vault h3{font-size:21px;color:#f0dca4}
+.vault p{color:#d3c6ad;margin:8px 0 14px;font-size:15.5px}
+.vault .lnk{color:#f0dca4;border-color:#f0dca4}
+.vault .lk.big{width:34px;height:34px;stroke:#e3c98a}
 .rnote{font-size:13px;color:var(--sub);margin-top:16px}
 @media(max-width:820px){.records .head,.rgrid{grid-template-columns:minmax(0,1fr)}.rbig{grid-template-columns:repeat(2,minmax(0,1fr))}.rbig div:nth-child(3){border-left:0}.rbig div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 </style>
 <section class="band records" id="records"><div class="wrap">
   <div class="head">
     <div><p class="label">The Records · 기록실</p><h2 style="margin-top:16px">숫자로 남은 아홉 번의 가을</h2></div>
-    <p>회차별 스트로크 타수 기록을 모아 정리했습니다. 타수 기록은 제2회부터 남아 있습니다. 회원 한 사람 한 사람의 회차별 성적표는 멤버스 라운지에 따로 모십니다.</p>
+    <p>아홉 번의 가을을 숫자로 돌아봅니다. 회원 이름이 들어간 기록과 타수는 모두 멤버스 라운지에 모셔 두었습니다.</p>
   </div>
   <div class="rbig">
     <div><b>17</b><span>역대 출전 회원</span></div>
     <div><b>91</b><span>제2~9회 연인원</span></div>
-    <div><b>72</b><span>역대 최저타 · 제8회 함영호</span></div>
+    <div><b>IX</b><span>지금까지의 대회</span></div>
     <div><b>7</b><span>제2~9회 개근</span></div>
   </div>
-  <div class="rgrid">
-    <div>
-      <h3>회차별 평균 타수</h3>
-      <p class="cap2">막대 길이는 평균 타수, 오른쪽은 그 회차의 최저타입니다.</p>
-      <div id="trend"></div>
-    </div>
-    <div>
-      <h3>개근의 명예</h3>
-      <p class="cap2">타수 기록이 남은 제2회부터 제9회까지 여덟 번 모두 출전한 회원</p>
-      <ul class="ever" id="ever"></ul>
-      <p class="rnote">제1회는 우승자와 골프장 기록만 남아 있습니다. 출전 기록을 아시는 분은 컨시어지에게 알려 주세요.</p>
-    </div>
+  <div class="vault">
+    <svg class="lk big" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+    <div><h3>기록 보관실 · 회원 전용</h3><p>회차별 평균과 최저 타수, 개근 회원 명단, 우승 기록, 회원 한 분 한 분의 회차별 성적표는 멤버스 라운지 안에 있습니다.</p>
+    <a class="lnk" href="#lounge">멤버스 라운지로</a></div>
   </div>
 </div></section>
 
@@ -561,8 +561,8 @@ p{margin:0}
 let s = 5; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
 /* 대회 */
 const T = [
-  {n:9,rn:'IX',en:'The Ninth Classic',y:2026,date:'2026년 9월 12일(토) – 13일(일) · 1박 2일',course:'동촌GC East·West 18홀 · 충북 충주',people:'16명 · 2인 1팀 8팀 · 4개 조',stay:'하늘계곡연수펜션 · 충북 제천',d1:'베스트볼 · 배영삼·정춘식 팀 우승, 버디 6개로 69타(−3)',d2:'개인 스트로크 · 핸디캡 적용 동타 끝에 안상규 우승',note:'두 라운드 모두 접전이었던 가을',img:'img/classic-9.webp',alt:'안개 낀 가을 숲 너머로 해가 지는 골프장 그린'},
-  {n:8,rn:'VIII',en:'The Eighth Classic',y:2025,date:'2025년 9월 13일 – 14일',course:'스카이밸리CC',people:'확인 중',note:'역대 최저타 72타가 나온 해',img:'img/classic-8.webp',alt:'돌기둥 사이로 내려다보이는 사이프러스 나무와 그린'},
+  {n:9,rn:'IX',en:'The Ninth Classic',y:2026,date:'2026년 9월 12일(토) – 13일(일) · 1박 2일',course:'동촌GC East·West 18홀 · 충북 충주',people:'16명 · 2인 1팀 8팀 · 4개 조',stay:'하늘계곡연수펜션 · 충북 제천',d1:'2인 1조 베스트볼 · 여덟 팀이 겨룸',d2:'개인 스트로크 · 핸디캡을 더한 동타 끝에 챔피언 결정',note:'두 라운드 모두 접전이었던 가을',img:'img/classic-9.webp',alt:'안개 낀 가을 숲 너머로 해가 지는 골프장 그린'},
+  {n:8,rn:'VIII',en:'The Eighth Classic',y:2025,date:'2025년 9월 13일 – 14일',course:'스카이밸리CC',people:'확인 중',note:'여덟 번째로 맞은 가을',img:'img/classic-8.webp',alt:'돌기둥 사이로 내려다보이는 사이프러스 나무와 그린'},
   {n:7,rn:'VII',en:'The Seventh Classic',y:2024,date:'2024년 11월 2일',course:'오렌지듄스 영종GC · 인천 영종도',people:'확인 중',note:'바다를 곁에 둔 늦가을 라운드',img:'img/classic-7.webp',alt:'올리브 나무와 우산소나무 너머 노을 진 코스'}
 ];
 document.getElementById('suites').innerHTML = T.map(t => `<article class="suite">
@@ -574,28 +574,18 @@ document.getElementById('suites').innerHTML = T.map(t => `<article class="suite"
 
 /* 챔피언 */
 const C = [
-  ['2027','X','—','제10회 · 다음 이름을 기다립니다','2027 가을',0],
-  ['2026','IX','안상규','제9회 · 동촌GC · 베스트볼 우승 배영삼·정춘식','동타 끝 우승 · +3',0],
-  ['2025','VIII','배영삼','제8회 · 스카이밸리CC','첫 우승 · +3',0],
-  ['2024','VII','함영호','제7회 · 영종도','세 번째 우승 · +9',0],
-  ['','VI','하모니매치','제6회 · 자유로CC · OB vs YB','개인 챔피언 없음',1],
-  ['','V','함영호','제5회 · 자유로CC','두 번째 우승 · +6',0],
-  ['','IV','윤홍준','제4회 · 무안CC','+3',0],
-  ['','III','김민규','제3회 · 무안CC','+3',0],
-  ['','II','함영호','제2회 · 골든베이CC','첫 우승 · +3',0],
-  ['','I','최익락','제1회 · 골든베이CC','초대 챔피언 · +3',0]
+  ['2027','X','제10회','2027 가을',1],
+  ['2026','IX','제9회 · 동촌GC',''],
+  ['2025','VIII','제8회 · 스카이밸리CC',''],
+  ['2024','VII','제7회 · 영종도',''],
+  ['','VI','제6회 · 자유로CC · OB vs YB 하모니매치','개인 챔피언 없음',2],
+  ['','V','제5회 · 자유로CC',''],
+  ['','IV','제4회 · 무안CC',''],
+  ['','III','제3회 · 무안CC',''],
+  ['','II','제2회 · 골든베이CC',''],
+  ['','I','제1회 · 골든베이CC','초대 챔피언']
 ];
-document.getElementById('roll').innerHTML = C.map(([y, rn, t, en, r, dim]) => `<div class="rr${dim ? ' dim' : ''}"><span class="y">${y || rn}</span><span class="t">${t}<small>${en}</small></span><span class="r">${r}</span></div>`).join('');
-
-/* 챔피언의 짐: 우승 1회마다 +3, 누적 */
-(() => {
-  const tally = {};
-  C.forEach(([, , name, , , dim]) => { if (!dim && name !== '—') tally[name] = (tally[name] || 0) + 3; });
-  const rows = Object.entries(tally).sort((a, b) => b[1] - a[1]);
-  const max = Math.max(...rows.map(r => r[1]));
-  document.getElementById('burden').innerHTML = '<h4>The Champion\'s Burden</h4><p class="bc">지금까지 쌓인 챔피언의 짐 · 우승 한 번에 +3</p>' +
-    rows.map(([n, v]) => `<div class="bu"><span class="nm">${n}</span><span class="tr"><i style="width:${(v / max * 100).toFixed(0)}%"></i></span><span class="v">+${v}</span></div>`).join('');
-})();
+document.getElementById('roll').innerHTML = C.map(([y, rn, en, r, k]) => `<div class="rr${k === 2 ? ' dim' : ''}"><span class="y">${y || rn}</span><span class="t">${k === 1 ? '다음 이름을 기다립니다' : k === 2 ? '하모니매치' : '<span class="seal">Members only</span>'}<small>${en}</small></span><span class="r">${r}</span></div>`).join('');
 
 /* 갤러리 */
 const G = [
@@ -644,24 +634,6 @@ if (CONFIG.tenthDate) {
   });
 }
 if (CONFIG.rsvpUrl) { const r = document.getElementById('rsvp'); r.href = CONFIG.rsvpUrl; r.target = '_blank'; r.rel = 'noopener'; r.hidden = false; }
-
-/* 기록실 */
-const TR = [
-  {rn:'I', c:'골든베이CC'},
-  {rn:'II', c:'골든베이CC', n:10, avg:92.5, low:78, who:'함영호'},
-  {rn:'III', c:'무안CC', n:10, avg:85.3, low:78, who:'함영호'},
-  {rn:'IV', c:'무안CC', n:10, avg:88.8, low:79, who:'윤홍준·함영호'},
-  {rn:'V', c:'자유로CC', n:11, avg:92.5, low:79, who:'함영호'},
-  {rn:'VI', c:'자유로CC', n:11, avg:94.6, low:85, who:'함영호'},
-  {rn:'VII', c:'영종도', n:10, avg:92.5, low:80, who:'함영호'},
-  {rn:'VIII', c:'스카이밸리CC', n:13, avg:87.5, low:72, who:'함영호'},
-  {rn:'IX', c:'동촌GC', n:16, avg:88.1, low:76, who:'함영호'}
-];
-const lo = 70, hi = 100;
-document.getElementById('trend').innerHTML = TR.map(t => t.n
-  ? `<div class="trow"><span class="rn">${t.rn}</span><div class="bar"><div class="fill" style="width:${((t.avg - lo) / (hi - lo) * 100).toFixed(1)}%"></div><span class="lab">평균 ${t.avg}타 · ${t.n}명 · ${t.c}</span></div><span class="low"><b>${t.low}</b>${t.who}</span></div>`
-  : `<div class="trow na"><span class="rn">${t.rn}</span><div class="bar"><span class="lab">${t.c} · 타수 기록 없음</span></div><span class="low"></span></div>`).join('');
-document.getElementById('ever').innerHTML = ['김갑찬','김민규','배영삼','송용석','이준석','정춘식','함영호'].map(n => `<li>${n}<span>8 / 8</span></li>`).join('');
 
 /* 여행 */
 const TRIPS = [];  /* 예: {when:'2025년 4월', title:'규슈 사가', course:'와카키CC 외', text:'...'} */

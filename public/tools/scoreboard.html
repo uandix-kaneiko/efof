@@ -52,7 +52,7 @@ td input{padding:7px 8px;text-align:center}
   <h1>대회 순위표</h1>
   <p class="lead">둘째 날 개인 스트로크전의 순위를 계산합니다. 기록 담당 한 분이 이 화면에 타수를 입력하면, 챔피언의 짐(우승 한 번에 +3)을 더한 최종 타수로 순위가 바로 정리됩니다.</p>
   <details class="card" id="setup"><summary style="cursor:pointer;font-weight:500">참가자 명단 넣기</summary>
-    <p class="hint" style="margin-top:10px">한 줄에 한 명. 이름 뒤에 가산 타수를 적을 수 있습니다(예: 함영호 9). 지금까지의 챔피언은 자동으로 채워집니다.</p>
+    <p class="hint" style="margin-top:10px">한 줄에 한 명. 이름 뒤에 가산 타수를 적을 수 있습니다(예: 홍길동 6). 우승 한 번마다 3타입니다.</p>
     <textarea id="names" style="min-height:200px"></textarea>
     <div class="row"><button id="apply">명단 적용</button></div>
   </details>
@@ -63,7 +63,7 @@ td input{padding:7px 8px;text-align:center}
 </main>
 <script>
 const $ = id => document.getElementById(id), KEY = 'efof-board';
-const BURDEN = {'함영호': 9, '최익락': 3, '김민규': 3, '윤홍준': 3, '배영삼': 3, '안상규': 3};  /* 제9회까지의 우승 기준 */
+const BURDEN = {};  /* 챔피언 가산은 명단에서 이름 뒤 숫자로 입력 */
 let st = {players: []};
 try { st = JSON.parse(localStorage.getItem(KEY)) || st; } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
