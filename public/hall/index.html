@@ -1,0 +1,94 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>골프, 여행 그리고 사람 · E.F.O.F.</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=Cormorant+Garamond:wght@500;600&display=swap">
+<style>
+body{margin:0;background:#0e0b08;font-family:"Noto Sans KR",sans-serif}
+.wrap{max-width:620px;margin:0 auto;background:linear-gradient(#0e0b08,#17120d 70%,#0e0b08)}
+.hall-hero{position:relative;line-height:0}
+.hall-hero img.base{display:block;width:100%;height:auto}
+.hall-hero img.orig{position:absolute;inset:0;width:100%;height:auto}
+.hall-hero.live img.orig{display:none}
+#hallfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0}
+#hallfx.on{opacity:1}
+.lamp{position:absolute;width:30%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;mix-blend-mode:screen;
+ background:radial-gradient(circle,rgba(255,206,130,.55) 0,rgba(255,170,80,.22) 18%,rgba(255,150,60,.06) 42%,transparent 66%);animation:flick 2.6s infinite}
+.lamp.r{animation-duration:3.1s;animation-delay:-1.2s}
+.lamp i{position:absolute;left:50%;top:50%;width:9%;height:13%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(rgba(255,248,220,.95),rgba(255,214,140,0) 70%);animation:core .45s infinite alternate}
+@keyframes flick{0%,100%{opacity:.85}12%{opacity:.62}20%{opacity:.95}37%{opacity:.7}49%{opacity:1}63%{opacity:.66}78%{opacity:.92}88%{opacity:.74}}
+@keyframes core{from{opacity:.75;transform:translate(-50%,-52%) scale(.92,1.05)}to{opacity:1;transform:translate(-50%,-48%) scale(1.06,.95)}}
+@media (prefers-reduced-motion:reduce){.lamp,.lamp i{animation:none}}
+.plaque{margin:18px 20px 0;padding:24px 16px 22px;text-align:center;background:linear-gradient(#211a13,#15110c);border:1px solid #9a7a40;box-shadow:inset 0 0 0 4px #120e0a,inset 0 0 0 5px #6b5430,0 12px 28px rgba(0,0,0,.6)}
+.eye{font-family:"Cormorant Garamond",serif;letter-spacing:.26em;font-size:13px;color:#d9bd7c}
+h1{margin:10px 0 8px;font-family:"Gowun Batang",serif;font-size:33px;line-height:1.22;color:#f3e4bf;text-shadow:0 2px 0 #000}
+.sub{font-size:14px;color:#bfae8c}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin:22px 0 0;border-top:1px solid rgba(201,166,90,.4);border-bottom:1px solid rgba(201,166,90,.4)}
+.facts div{padding:14px 4px 16px;text-align:center}.facts div+div{border-left:1px solid rgba(201,166,90,.22)}
+.facts b{display:block;font-family:"Gowun Batang",serif;color:#f0dca4;font-size:15px}.facts span{font-size:12px;color:#a8987a}
+.pad{height:30px}
+</style></head><body><div class="wrap">
+<div class="hall-hero"><img class="base" src="../img/hall-base.webp" width="1271" height="1238" alt="대리석 벽과 금빛 아치 아래 걸린 모임 깃발, 양쪽의 와인색·남색 세모 깃발과 벽등">
+<img class="orig" src="../img/hall.webp" alt="" aria-hidden="true">
+<canvas id="hallfx" aria-hidden="true"></canvas>
+<div class="lamp" style="left:9.2%;top:75.6%"><i></i></div><div class="lamp r" style="left:90.9%;top:75.6%"><i></i></div></div>
+<div class="plaque"><div class="eye">GOLF, TRAVEL &amp; PEOPLE</div><h1>골프, 여행<br>그리고 사람</h1><div class="sub">E.F.O.F. · Everything For Our Future</div></div>
+<div class="facts"><div><b>회원 16명</b><span>Members</span></div><div><b>아홉 번의 가을</b><span>Bae's Classic</span></div><div><b>제10회</b><span>2027 가을</span></div></div>
+<div class="pad"></div></div>
+<script>window.HALL_IMG="../img/hall-";</script><script>(()=>{
+const GEO=[{"A": [109.97562893651475, 221.0166920419265], "B": [324.97562893651474, 475.0166920419265], "C": [99.52126614488641, 771.8149244350843], "Ar": [97, 232], "Br": [312, 486], "tip": [101, 766], "box": [70, 200, 345, 870], "tb": [80, 752, 124, 866]}, {"A": [1160.9991646340798, 221.04654028225616], "B": [946.9991646340798, 475.04654028225616], "C": [1171.472021170888, 771.8166273451595], "Ar": [1174, 232], "Br": [960, 486], "tip": [1170, 766], "box": [925, 200, 1205, 870], "tb": [1147, 752, 1192, 866]}],IW=1271,IH=1238,BASE=window.HALL_IMG||'';
+const cv=document.getElementById('hallfx'),ctx=cv.getContext('2d'),lay=document.createElement('canvas'),lx=lay.getContext('2d');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const L=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+GEO.forEach((f,k)=>{f.ph=k?2.3:0;f.side=k?1:-1;f.M=L(f.A,f.B,.5);
+ let dx=f.C[0]-f.M[0],dy=f.C[1]-f.M[1],l=Math.hypot(dx,dy);f.d=[dx/l,dy/l];f.n=[f.d[1],-f.d[0]];f.len=l;});
+const ld=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=BASE+s;});
+const NS=7,NR=20,S=2.9;
+function pos(f,s,r,t){
+ let R=L(L(f.A,f.B,s),f.C,r);
+ const th=.04*Math.sin(.31*t+f.ph)*r*f.side,cs=Math.cos(th),sn=Math.sin(th),dx=R[0]-f.M[0],dy=R[1]-f.M[1];
+ R=[f.M[0]+dx*cs-dy*sn,f.M[1]+dx*sn+dy*cs];
+ const A=S*5.6*(.72+.22*Math.sin(.43*t+f.ph)+.12*Math.sin(1.13*t+1+f.ph)),rp=Math.pow(r,1.5);
+ const p1=6.2832*.85*r-2.2*t+s*.7*(1-r)+f.ph,p2=6.2832*1.75*r-3.5*t+f.ph*2;
+ const w=A*rp*(Math.sin(p1)+.3*Math.sin(p2)),sh=-A*.2*rp*(1-Math.cos(p1))*.5;
+ return [R[0]+f.n[0]*w+f.d[0]*sh,R[1]+f.n[1]*w+f.d[1]*sh,Math.cos(p1)*Math.pow(r,.7)*(A/(S*5.6))];
+}
+function drawTri(g,img,p0,p1,p2,u0,u1,u2){
+ const det=(u1[0]-u0[0])*(u2[1]-u0[1])-(u2[0]-u0[0])*(u1[1]-u0[1]);if(Math.abs(det)<1e-6)return;
+ const a=((p1[0]-p0[0])*(u2[1]-u0[1])-(p2[0]-p0[0])*(u1[1]-u0[1]))/det,b=((p1[1]-p0[1])*(u2[1]-u0[1])-(p2[1]-p0[1])*(u1[1]-u0[1]))/det,
+  c=((p2[0]-p0[0])*(u1[0]-u0[0])-(p1[0]-p0[0])*(u2[0]-u0[0]))/det,d=((p2[1]-p0[1])*(u1[0]-u0[0])-(p1[1]-p0[1])*(u2[0]-u0[0]))/det,
+  e=p0[0]-a*u0[0]-c*u0[1],f=p0[1]-b*u0[0]-d*u0[1];
+ const mx=(p0[0]+p1[0]+p2[0])/3,my=(p0[1]+p1[1]+p2[1])/3,ex=q=>{const vx=q[0]-mx,vy=q[1]-my,l=Math.hypot(vx,vy)||1;return [q[0]+vx/l*1.2,q[1]+vy/l*1.2]};
+ const q0=ex(p0),q1=ex(p1),q2=ex(p2);
+ g.save();g.beginPath();g.moveTo(...q0);g.lineTo(...q1);g.lineTo(...q2);g.closePath();g.clip();g.transform(a,b,c,d,e,f);g.drawImage(img,0,0);g.restore();
+}
+function flag(g,f,t){
+ const G=[],U=[];
+ for(let j=0;j<=NR;j++){const r=j/NR;G[j]=[];U[j]=[];for(let i=0;i<=NS;i++){const s=i/NS,R=L(L(f.A,f.B,s),f.C,r);G[j][i]=pos(f,s,r,t);U[j][i]=[R[0]-f.box[0],R[1]-f.box[1]];}}
+ for(let j=0;j<NR;j++)for(let i=0;i<NS;i++){const a=G[j][i],b=G[j][i+1],c=G[j+1][i+1],d=G[j+1][i];
+  drawTri(g,f.tex,a,b,c,U[j][i],U[j][i+1],U[j+1][i+1]);drawTri(g,f.tex,a,c,d,U[j][i],U[j+1][i+1],U[j+1][i]);}
+ g.save();g.globalCompositeOperation='source-atop';
+ for(let j=0;j<NR;j++){const sh=(G[j][0][2]+G[j+1][0][2])/2;
+  g.fillStyle=sh>0?`rgba(255,236,200,${(.12*sh).toFixed(3)})`:`rgba(0,0,0,${(-.32*sh).toFixed(3)})`;
+  g.beginPath();g.moveTo(...G[j][0]);for(let i=1;i<=NS;i++)g.lineTo(G[j][i][0],G[j][i][1]);for(let i=NS;i>=0;i--)g.lineTo(G[j+1][i][0],G[j+1][i][1]);g.closePath();g.fill();}
+ g.restore();
+ // tassel follows the tip and swings a beat late
+ const tp=pos(f,.5,1,t),tq=pos(f,.5,1,t-.15),sw=Math.max(-.45,Math.min(.45,(tp[0]-tq[0])*.035));
+ g.save();g.translate(tp[0],tp[1]);g.rotate(-sw);g.translate(-f.tip[0],-f.tip[1]);g.drawImage(f.tas,f.box[0],f.box[1]);g.restore();
+}
+function frame(ms){
+ const dpr=Math.min(devicePixelRatio||1,3),W=Math.round(cv.clientWidth*dpr),H=Math.round(cv.clientHeight*dpr);
+ if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;lay.width=W;lay.height=H;}
+ const k=W/IW,t=(ms||0)/1000;
+ lx.setTransform(1,0,0,1,0,0);lx.clearRect(0,0,W,H);lx.setTransform(k,0,0,k,0,0);
+ GEO.forEach(f=>flag(lx,f,t));
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W,H);ctx.drawImage(lay,0,0);
+ cv.classList.add('on');
+}
+let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(cv);
+function loop(ms){if(vis)frame(ms);requestAnimationFrame(loop);}
+Promise.all(GEO.flatMap((f,k)=>[ld('pen'+k+'.webp').then(i=>f.tex=i),ld('tas'+k+'.webp').then(i=>f.tas=i)])).then(()=>{
+ if(GEO.some(f=>!f.tex||!f.tas))return;
+ document.querySelector('.hall-hero').classList.add('live');
+ window.__hallFrame=frame;if(RM)frame(0);else requestAnimationFrame(loop);
+});
+addEventListener('resize',()=>RM&&frame(0));
+})();
+</script></body></html>
