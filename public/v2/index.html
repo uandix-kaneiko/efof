@@ -21,9 +21,13 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 /* 표지 */
 .frame{margin:0 14px;border:1px solid var(--gold);padding:5px;background:var(--paper)}
 .frame>.in{border:1px solid var(--gold);text-align:center;overflow:hidden}
+.hang{position:relative;width:min(64%,250px);margin:18px auto 0;transform-origin:50% 0;animation:sway 7s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-1.1deg)}50%{transform:rotate(1.1deg)}}
+.cord{display:block;width:100%;height:auto;margin-bottom:-6px}
+.pennant{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 14px rgba(40,25,10,.35))}
 .crest{margin:22px auto 0;width:62px;height:62px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;outline:1px solid var(--gold);outline-offset:3px}
 .crest img{width:40px;height:auto}
-.eye{margin-top:12px;font-family:"Cormorant Garamond",serif;font-size:13px;letter-spacing:.18em;color:var(--gold)}
+.eye{margin-top:14px;font-family:"Cormorant Garamond",serif;font-size:13px;letter-spacing:.18em;color:var(--gold)}
 .in small{display:block;margin-top:12px;font-size:13.5px;color:var(--soft)}
 .in h1{margin:4px 0 0;font-family:"Gowun Batang",serif;font-weight:700;font-size:34px;line-height:1.22;color:var(--green)}
 .orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0 4px;color:var(--gold);font-size:12px}
@@ -114,7 +118,10 @@ footer .eye{margin-top:4px}
 
 <header class="frame">
  <div class="in">
-  <div class="crest"><img src="../img/mark.png" alt=""></div>
+  <div class="hang" aria-hidden="false">
+   <svg class="cord" viewBox="0 0 240 46" aria-hidden="true"><path d="M30 44 L120 8 L210 44" fill="none" stroke="#a8834a" stroke-width="1.6"/><circle cx="120" cy="7" r="5" fill="#a8834a"/><circle cx="120" cy="7" r="2" fill="#6e5220"/></svg>
+   <img class="pennant" src="../img/banner.webp" width="560" height="825" alt="사슴 두 마리와 왕관, 고딕체 B, GOLF, TRAVEL AND PEOPLE 리본, 모임 문장이 수놓인 남색 가문 깃발">
+  </div>
   <div class="eye">GOLF, TRAVEL &amp; PEOPLE</div>
   <h1>골프, 여행<br>그리고 사람</h1>
   <div class="orn">❖</div>
