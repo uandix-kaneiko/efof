@@ -19,29 +19,36 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* 표지 */
-.frame{margin:0 14px;border:1px solid var(--gold);padding:5px;background:var(--paper)}
+.frame{margin:0 14px;border:1px solid var(--gold);padding:5px;background:#0d1424}
+.frame>.in{background:
+ radial-gradient(ellipse 60% 34% at 50% 22%,rgba(255,226,160,.16),transparent 70%),
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='64' viewBox='0 0 56 64'%3E%3Cg fill='none' stroke='%23c9a65a' stroke-opacity='.13' stroke-width='1'%3E%3Cpath d='M28 6c6 8 6 18 0 26c-6-8-6-18 0-26z'/%3E%3Cpath d='M28 32c8-6 18-6 22 0c-6 2-14 2-22 0zM28 32c-8-6-18-6-22 0c6 2 14 2 22 0z'/%3E%3Cpath d='M28 32v14M22 50h12'/%3E%3C/g%3E%3C/svg%3E"),
+ linear-gradient(#16203a,#0c1222)}
 .frame>.in{border:1px solid var(--gold);text-align:center;overflow:hidden}
-.hang{position:relative;width:min(64%,250px);margin:18px auto 0;transform-origin:50% 0;animation:sway 7s ease-in-out infinite}
+.hang{position:relative;width:min(66%,260px);margin:22px auto 0;transform-origin:50% 0;animation:sway 7s ease-in-out infinite}
 @keyframes sway{0%,100%{transform:rotate(-1.1deg)}50%{transform:rotate(1.1deg)}}
 .cord{display:block;width:100%;height:auto;margin-bottom:-6px}
-.pennant{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 14px rgba(40,25,10,.35))}
+.pennant{display:block;width:100%;height:auto;filter:drop-shadow(0 16px 18px rgba(0,0,0,.6))}
 .crest{margin:22px auto 0;width:62px;height:62px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;outline:1px solid var(--gold);outline-offset:3px}
 .crest img{width:40px;height:auto}
-.eye{margin-top:14px;font-family:"Cormorant Garamond",serif;font-size:13px;letter-spacing:.18em;color:var(--gold)}
+.eye{margin-top:14px;font-family:"Cormorant Garamond",serif;font-size:13px;letter-spacing:.2em;color:#d9bd7c}
 .in small{display:block;margin-top:12px;font-size:13.5px;color:var(--soft)}
-.in h1{margin:4px 0 0;font-family:"Gowun Batang",serif;font-weight:700;font-size:34px;line-height:1.22;color:var(--green)}
+.in h1{margin:6px 0 0;font-family:"Gowun Batang",serif;font-weight:700;font-size:34px;line-height:1.22;color:#f3e4bf;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.in .orn{color:#c9a65a}
 .orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0 4px;color:var(--gold);font-size:12px}
 .orn:before,.orn:after{content:"";width:46px;height:1px;background:var(--gold)}
-.in p{margin:0 0 16px;font-size:15px;color:var(--ink)}
-.art{display:block;width:100%;height:auto}
+.in p{margin:0 0 18px;font-size:14.5px;color:#cbbd9f;letter-spacing:.02em}
+.photo{margin:0 18px 18px;padding:5px;border:1px solid rgba(201,166,90,.7);background:rgba(0,0,0,.25)}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.photo figcaption{margin-top:6px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:14px;color:#c9a65a}
 .glow{animation:glow 3.5s ease-in-out infinite}@keyframes glow{50%{opacity:.55}}
 .flag{transform-origin:0 0;animation:flag 2.4s ease-in-out infinite}@keyframes flag{50%{transform:skewY(-6deg) scaleX(.92)}}
 .swing{transform-origin:0 0;animation:swing 3.2s ease-in-out infinite}@keyframes swing{0%,60%,100%{transform:rotate(0)}30%{transform:rotate(-115deg)}45%{transform:rotate(40deg)}}
 .leaf{position:absolute;top:-8px;width:7px;height:5px;border-radius:5px 0;pointer-events:none;animation:fall linear infinite}@keyframes fall{to{transform:translate(-30px,250px) rotate(320deg)}}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--gold)}
-.facts div{padding:12px 6px}.facts div+div{border-left:1px solid var(--line)}
-.facts b{display:block;font-family:"Gowun Batang",serif;font-size:15px;color:var(--green)}
-.facts span{font-size:12.5px;color:var(--soft)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(201,166,90,.6);background:rgba(8,12,22,.55)}
+.facts div{padding:12px 6px}.facts div+div{border-left:1px solid rgba(201,166,90,.3)}
+.facts b{display:block;font-family:"Gowun Batang",serif;font-size:15px;color:#f0dca4}
+.facts span{font-size:12.5px;color:#b9ab8f}
 
 /* 탭 */
 .tabs{display:flex;gap:6px;margin:18px 0 0;padding:6px 14px;position:sticky;top:0;z-index:20;background:var(--ivory);border-bottom:1px solid var(--gold)}
@@ -119,63 +126,14 @@ footer .eye{margin-top:4px}
 <header class="frame">
  <div class="in">
   <div class="hang" aria-hidden="false">
-   <svg class="cord" viewBox="0 0 240 46" aria-hidden="true"><path d="M30 44 L120 8 L210 44" fill="none" stroke="#a8834a" stroke-width="1.6"/><circle cx="120" cy="7" r="5" fill="#a8834a"/><circle cx="120" cy="7" r="2" fill="#6e5220"/></svg>
+   <svg class="cord" viewBox="0 0 240 46" aria-hidden="true"><path d="M30 44 L120 8 L210 44" fill="none" stroke="#d9bd7c" stroke-width="1.6"/><circle cx="120" cy="7" r="5.5" fill="#d9bd7c"/><circle cx="120" cy="7" r="2.2" fill="#6e5220"/></svg>
    <img class="pennant" src="../img/banner.webp" width="560" height="825" alt="사슴 두 마리와 왕관, 고딕체 B, GOLF, TRAVEL AND PEOPLE 리본, 모임 문장이 수놓인 남색 가문 깃발">
   </div>
   <div class="eye">GOLF, TRAVEL &amp; PEOPLE</div>
   <h1>골프, 여행<br>그리고 사람</h1>
   <div class="orn">❖</div>
   <p>E.F.O.F. · Everything For Our Future</p>
-  <div style="position:relative">
-   <svg class="art" viewBox="0 0 420 230" role="img" aria-label="해 질 녘 단풍 든 골프장, 불 켜진 클럽하우스와 깃대 꽂힌 그린">
-    <defs>
-     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3f52"/><stop offset=".55" stop-color="#b07a6a"/><stop offset="1" stop-color="#f0c896"/></linearGradient>
-     <linearGradient id="fw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e8a4e"/><stop offset="1" stop-color="#3f5c36"/></linearGradient>
-     <radialGradient id="lg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffcf87" stop-opacity=".95"/><stop offset="1" stop-color="#ffcf87" stop-opacity="0"/></radialGradient>
-    </defs>
-    <rect width="420" height="230" fill="url(#sky)"/>
-    <circle cx="96" cy="66" r="15" fill="#fbe2bd" opacity=".9"/>
-    <path d="M0 120 Q60 96 130 106 T260 98 T420 108 V230 H0Z" fill="#7a6170"/>
-    <path d="M0 138 Q90 118 190 128 T420 124 V230 H0Z" fill="#5a4a50"/>
-    <g fill="#b5562e"><circle cx="28" cy="132" r="14"/><circle cx="48" cy="126" r="11"/><circle cx="392" cy="128" r="13"/></g>
-    <g fill="#d98a3a"><circle cx="40" cy="138" r="10"/><circle cx="404" cy="136" r="10"/><circle cx="374" cy="134" r="9"/></g>
-    <g fill="#7a2f26"><circle cx="16" cy="140" r="9"/><circle cx="360" cy="138" r="8"/></g>
-    <path d="M0 160 Q120 142 230 152 T420 150 V230 H0Z" fill="url(#fw)"/>
-    <ellipse cx="300" cy="168" rx="58" ry="11" fill="#8fae62"/>
-    <ellipse cx="300" cy="168" rx="58" ry="11" fill="none" stroke="#a9c47a" stroke-width="1"/>
-    <g transform="translate(316 166)"><rect x="-.9" y="-40" width="1.8" height="40" fill="#f5ede0"/><path class="flag" d="M1 -40 L20 -34 L1 -28Z" fill="#6e2f2c"/><ellipse cx="0" cy="0" rx="3" ry="1.2" fill="#2a2620"/></g>
-    <g transform="translate(150 104)">
-     <path d="M-12 30 L54 8 L120 30Z" fill="#2c3a30"/>
-     <path d="M-14 30 L54 6 L122 30" fill="none" stroke="#d8c39a" stroke-width="3" stroke-linejoin="round"/>
-     <rect x="-2" y="30" width="112" height="26" fill="#3a3630"/>
-     <g fill="#f6c77c"><rect x="6" y="34" width="14" height="11"/><rect x="26" y="34" width="14" height="11"/><rect x="68" y="34" width="14" height="11"/><rect x="88" y="34" width="14" height="11"/></g>
-     <rect x="46" y="36" width="16" height="20" fill="#6e2f2c"/>
-     <rect x="50" y="-4" width="8" height="14" fill="#2c3a30"/>
-    </g>
-    <circle class="glow" cx="132" cy="156" r="24" fill="url(#lg)"/><circle class="glow" cx="276" cy="154" r="24" fill="url(#lg)" style="animation-delay:1.2s"/>
-    <g fill="#2a2620"><rect x="131" y="148" width="2" height="16"/><rect x="275" y="146" width="2" height="16"/></g>
-    <g fill="#ffd28e"><ellipse cx="132" cy="146" rx="5" ry="7"/><ellipse cx="276" cy="144" rx="5" ry="7"/></g>
-    <path d="M0 190 Q140 176 260 186 T420 184 V230 H0Z" fill="#4e6b3e"/>
-    <g fill="#3a5530" opacity=".6"><ellipse cx="90" cy="206" rx="70" ry="4"/><ellipse cx="320" cy="210" rx="80" ry="4"/></g>
-    <!-- 스윙하는 골퍼 -->
-    <g transform="translate(96 192)">
-     <ellipse cx="0" cy="20" rx="14" ry="2.5" fill="#2e4126" opacity=".6"/>
-     <path d="M-4 19 L-2 6 L2 6 L5 19" stroke="#2c2a26" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-     <path d="M-5 -10 Q0 -14 5 -10 L4 6 L-4 6Z" fill="#6e2f2c"/>
-     <circle cx="0" cy="-15" r="4.2" fill="#e8c9a4"/><path d="M-4.5 -16 Q0 -22 4.5 -16 L6 -15.5 L-4.5 -15Z" fill="#f5ede0"/>
-     <g class="swing" transform="translate(1 -6)"><path d="M0 0 L3 14" stroke="#e8c9a4" stroke-width="2.4" stroke-linecap="round"/><path d="M3 14 L5 34" stroke="#d8d2c4" stroke-width="1.4"/><path d="M5 34 l5 1" stroke="#cfc6b2" stroke-width="3" stroke-linecap="round"/></g>
-     <circle cx="10" cy="20" r="1.6" fill="#fff"/>
-    </g>
-    <!-- 걸어가는 두 사람 -->
-    <g transform="translate(222 196)">
-     <path d="M-3 16 L-1 4 M3 16 L1 4" stroke="#2c2a26" stroke-width="2.6" stroke-linecap="round"/>
-     <path d="M-4 -8 Q0 -11 4 -8 L3 5 L-3 5Z" fill="#1f4a38"/><circle cx="0" cy="-12" r="3.6" fill="#e8c9a4"/>
-     <rect x="5" y="-12" width="5" height="18" rx="2" fill="#7a4a2a"/><path d="M6 -12 v-5 M8 -12 v-6 M9.5 -12 v-4" stroke="#d8d2c4" stroke-width="1"/>
-     <g transform="translate(20 1)"><path d="M-3 15 L-1 4 M3 15 L1 4" stroke="#2c2a26" stroke-width="2.6" stroke-linecap="round"/><path d="M-4 -8 Q0 -11 4 -8 L3 5 L-3 5Z" fill="#a8834a"/><circle cx="0" cy="-12" r="3.6" fill="#e8c9a4"/><path d="M-4 -13 Q0 -18 4 -13Z" fill="#3a3630"/></g>
-    </g>
-   </svg>
-   <div id="leaves" style="position:absolute;inset:0;overflow:hidden" aria-hidden="true"></div>
-  </div>
+  <figure class="photo"><img src="../img/hero.webp" alt="해 질 녘 클럽하우스 테라스 너머로 보이는 코스"><figcaption>The Terrace, at dusk</figcaption></figure>
   <div class="facts">
    <div><b>회원 16명</b><span>Members</span></div>
    <div><b>아홉 번의 가을</b><span>Bae's Classic</span></div>
@@ -256,14 +214,6 @@ function go(id) {
 tabs.forEach(t => t.addEventListener('click', () => go(t.dataset.p)));
 document.getElementById('hist') && document.getElementById('hist').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
 
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const box = document.getElementById('leaves'), C = ['#b5562e', '#d98a3a', '#8b3f38', '#c9a03c'];
-  for (let i = 0; i < 14; i++) {
-    const l = document.createElement('i'); l.className = 'leaf';
-    l.style.cssText = `left:${Math.random() * 100}%;background:${C[i % 4]};animation-duration:${6 + Math.random() * 6}s;animation-delay:${-Math.random() * 10}s;opacity:${.6 + Math.random() * .4}`;
-    box.appendChild(l);
-  }
-}
 </script>
 </body>
 </html>
