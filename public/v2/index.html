@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>E.F.O.F. · Bae's Classic Open</title>
+<link rel="icon" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--green:#1f4a38;--wine:#6e2f2c;--wine2:#8b3f38;--paper:#fbf6ec;--ivory:#f5ede0;--ink:#3d2c22;--soft:#6f6052;--line:#dccdb5;--gold:#a8834a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:#e3d9c8;color:var(--ink);font:16px/1.6 "Noto Sans KR",sans-serif;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:440px;margin:0 auto;background:var(--ivory);min-height:100vh;padding:14px 0 calc(60px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 표지 */
+.frame{margin:0 14px;border:1px solid var(--gold);padding:5px;background:var(--paper)}
+.frame>.in{border:1px solid var(--gold);text-align:center;overflow:hidden}
+.crest{margin:22px auto 0;width:62px;height:62px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;outline:1px solid var(--gold);outline-offset:3px}
+.crest img{width:40px;height:auto}
+.eye{margin-top:12px;font-family:"Cormorant Garamond",serif;font-size:13px;letter-spacing:.18em;color:var(--gold)}
+.in small{display:block;margin-top:12px;font-size:13.5px;color:var(--soft)}
+.in h1{margin:4px 0 0;font-family:"Gowun Batang",serif;font-weight:700;font-size:34px;line-height:1.22;color:var(--green)}
+.orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0 4px;color:var(--gold);font-size:12px}
+.orn:before,.orn:after{content:"";width:46px;height:1px;background:var(--gold)}
+.in p{margin:0 0 16px;font-size:15px;color:var(--ink)}
+.art{display:block;width:100%;height:auto}
+.glow{animation:glow 3.5s ease-in-out infinite}@keyframes glow{50%{opacity:.55}}
+.flag{transform-origin:0 0;animation:flag 2.4s ease-in-out infinite}@keyframes flag{50%{transform:skewY(-6deg) scaleX(.92)}}
+.swing{transform-origin:0 0;animation:swing 3.2s ease-in-out infinite}@keyframes swing{0%,60%,100%{transform:rotate(0)}30%{transform:rotate(-115deg)}45%{transform:rotate(40deg)}}
+.leaf{position:absolute;top:-8px;width:7px;height:5px;border-radius:5px 0;pointer-events:none;animation:fall linear infinite}@keyframes fall{to{transform:translate(-30px,250px) rotate(320deg)}}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--gold)}
+.facts div{padding:12px 6px}.facts div+div{border-left:1px solid var(--line)}
+.facts b{display:block;font-family:"Gowun Batang",serif;font-size:15px;color:var(--green)}
+.facts span{font-size:12.5px;color:var(--soft)}
+
+/* 탭 */
+.tabs{display:flex;gap:6px;margin:18px 0 0;padding:6px 14px;position:sticky;top:0;z-index:20;background:var(--ivory);border-bottom:1px solid var(--gold)}
+.tabs button,.tabs a{flex:1;min-height:46px;padding:0 4px;background:var(--paper);border:1px solid var(--line);font-weight:500;font-size:14.5px;color:var(--soft);white-space:nowrap;display:grid;place-items:center;text-decoration:none}
+.tabs button[aria-selected=true]{color:var(--paper);background:var(--green);border-color:var(--green)}
+.tabs .lounge{flex:1.15;background:transparent;border:1px dashed var(--gold);color:#8a6a2e}
+
+/* 접히는 카드 (회차) */
+.day{margin:16px 14px 0;background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--dc,var(--gold))}
+.dh{width:100%;border:0;background:none;display:flex;align-items:center;gap:14px;padding:14px 18px;text-align:left;color:var(--ink)}
+.dh[aria-expanded=true]{border-bottom:1px solid var(--line)}
+.dn{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:20px;background:var(--dc,var(--gold));color:#fbf6ec}
+.dh b{display:block;font-family:"Gowun Batang",serif;font-size:18px}
+.dh small{display:block;font-size:13.5px;color:var(--soft)}
+.chev{margin-left:auto;width:12px;height:12px;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);transform:rotate(45deg) translateY(-3px);transition:transform .25s;flex:none}
+.dh[aria-expanded=true] .chev{transform:rotate(225deg)}
+.tl{padding:6px 18px 10px}
+.it{display:flex;gap:12px;padding:11px 0;border-bottom:1px dotted var(--line)}
+.it:last-child{border-bottom:0}
+.it .k{flex:none;width:58px;font-family:"Gowun Batang",serif;font-size:14px;color:var(--dc,var(--wine));line-height:1.6}
+.it strong{font-size:15px;font-weight:500}
+.it p{margin:2px 0 0;font-size:14px;color:var(--soft)}
+.quote{margin:4px 0 6px;text-align:center;font-family:"Gowun Batang",serif;font-size:14.5px;color:var(--dc,var(--gold));display:flex;align-items:center;gap:10px}
+.quote:before,.quote:after{content:"";flex:1;height:1px;background:var(--line)}
+.c10{--dc:#a8834a}.c9{--dc:#1f4a38}.c8{--dc:#6e2f2c}.c7{--dc:#3e4f6b}.c0{--dc:#8a7a64}
+.day.c10{border-style:dashed;border-top:3px solid var(--dc)}
+.note{margin:18px 24px 0;text-align:center;font-size:14px;color:var(--soft);line-height:1.8}
+
+/* 기록 / 전당 */
+.card{margin:16px 14px 0;background:var(--paper);border:1px solid var(--line);padding:18px}
+.card h2{margin:0;font-family:"Gowun Batang",serif;font-size:20px;color:var(--green)}
+.card .eyeb{font-family:"Cormorant Garamond",serif;font-size:13px;letter-spacing:.18em;color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:14px}
+.stats div{background:var(--paper);padding:14px 10px;text-align:center}
+.stats b{display:block;font-family:"Cormorant Garamond",serif;font-size:34px;font-weight:600;line-height:1.1;color:var(--green)}
+.stats span{font-size:13px;color:var(--soft)}
+.rule{display:flex;gap:12px;padding:12px 0;border-bottom:1px dotted var(--line)}
+.rule:last-child{border-bottom:0}
+.rule .n{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:17px;color:var(--wine)}
+.rule strong{display:block;font-family:"Gowun Batang",serif;font-size:16px}
+.rule p{margin:2px 0 0;font-size:14px;color:var(--soft)}
+.roll{list-style:none;margin:12px 0 0;padding:0}
+.roll li{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px dotted var(--line)}
+.roll .y{width:48px;font-family:"Cormorant Garamond",serif;font-size:19px;font-weight:600;color:var(--green)}
+.roll .c{flex:1;font-size:14.5px}
+.seal{font-family:"Cormorant Garamond",serif;font-size:12px;letter-spacing:.14em;color:var(--gold);border:1px solid var(--gold);padding:2px 8px;white-space:nowrap}
+.roll li.dim{opacity:.55}
+.host{display:flex;gap:12px;align-items:center;margin:20px 14px 0;padding:14px 16px;background:var(--paper);border:1px solid var(--line)}
+.host img{width:58px;flex:none}
+.host p{margin:0;font-size:14.5px;color:var(--ink)}
+.host b{display:block;font-family:"Gowun Batang",serif;color:var(--green)}
+footer{margin:28px 14px 0;text-align:center;color:var(--soft);font-size:13px}
+footer .eye{margin-top:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="frame">
+ <div class="in">
+  <div class="crest"><img src="../img/mark.png" alt=""></div>
+  <div class="eye">BAE'S CLASSIC · MMXXVII</div>
+  <small>E.F.O.F. · 골프, 여행 그리고 사람</small>
+  <h1>열 번째 가을,<br>다시 한자리에</h1>
+  <div class="orn">❖</div>
+  <p>아홉 번의 라운드, 그리고 다음 이야기</p>
+  <div style="position:relative">
+   <svg class="art" viewBox="0 0 420 230" role="img" aria-label="해 질 녘 단풍 든 골프장, 불 켜진 클럽하우스와 깃대 꽂힌 그린">
+    <defs>
+     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3f52"/><stop offset=".55" stop-color="#b07a6a"/><stop offset="1" stop-color="#f0c896"/></linearGradient>
+     <linearGradient id="fw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e8a4e"/><stop offset="1" stop-color="#3f5c36"/></linearGradient>
+     <radialGradient id="lg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffcf87" stop-opacity=".95"/><stop offset="1" stop-color="#ffcf87" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="420" height="230" fill="url(#sky)"/>
+    <circle cx="96" cy="66" r="15" fill="#fbe2bd" opacity=".9"/>
+    <path d="M0 120 Q60 96 130 106 T260 98 T420 108 V230 H0Z" fill="#7a6170"/>
+    <path d="M0 138 Q90 118 190 128 T420 124 V230 H0Z" fill="#5a4a50"/>
+    <g fill="#b5562e"><circle cx="28" cy="132" r="14"/><circle cx="48" cy="126" r="11"/><circle cx="392" cy="128" r="13"/></g>
+    <g fill="#d98a3a"><circle cx="40" cy="138" r="10"/><circle cx="404" cy="136" r="10"/><circle cx="374" cy="134" r="9"/></g>
+    <g fill="#7a2f26"><circle cx="16" cy="140" r="9"/><circle cx="360" cy="138" r="8"/></g>
+    <path d="M0 160 Q120 142 230 152 T420 150 V230 H0Z" fill="url(#fw)"/>
+    <ellipse cx="300" cy="168" rx="58" ry="11" fill="#8fae62"/>
+    <ellipse cx="300" cy="168" rx="58" ry="11" fill="none" stroke="#a9c47a" stroke-width="1"/>
+    <g transform="translate(316 166)"><rect x="-.9" y="-40" width="1.8" height="40" fill="#f5ede0"/><path class="flag" d="M1 -40 L20 -34 L1 -28Z" fill="#6e2f2c"/><ellipse cx="0" cy="0" rx="3" ry="1.2" fill="#2a2620"/></g>
+    <g transform="translate(150 104)">
+     <path d="M-12 30 L54 8 L120 30Z" fill="#2c3a30"/>
+     <path d="M-14 30 L54 6 L122 30" fill="none" stroke="#d8c39a" stroke-width="3" stroke-linejoin="round"/>
+     <rect x="-2" y="30" width="112" height="26" fill="#3a3630"/>
+     <g fill="#f6c77c"><rect x="6" y="34" width="14" height="11"/><rect x="26" y="34" width="14" height="11"/><rect x="68" y="34" width="14" height="11"/><rect x="88" y="34" width="14" height="11"/></g>
+     <rect x="46" y="36" width="16" height="20" fill="#6e2f2c"/>
+     <rect x="50" y="-4" width="8" height="14" fill="#2c3a30"/>
+    </g>
+    <circle class="glow" cx="132" cy="156" r="24" fill="url(#lg)"/><circle class="glow" cx="276" cy="154" r="24" fill="url(#lg)" style="animation-delay:1.2s"/>
+    <g fill="#2a2620"><rect x="131" y="148" width="2" height="16"/><rect x="275" y="146" width="2" height="16"/></g>
+    <g fill="#ffd28e"><ellipse cx="132" cy="146" rx="5" ry="7"/><ellipse cx="276" cy="144" rx="5" ry="7"/></g>
+    <path d="M0 190 Q140 176 260 186 T420 184 V230 H0Z" fill="#4e6b3e"/>
+    <g fill="#3a5530" opacity=".6"><ellipse cx="90" cy="206" rx="70" ry="4"/><ellipse cx="320" cy="210" rx="80" ry="4"/></g>
+    <!-- 스윙하는 골퍼 -->
+    <g transform="translate(96 192)">
+     <ellipse cx="0" cy="20" rx="14" ry="2.5" fill="#2e4126" opacity=".6"/>
+     <path d="M-4 19 L-2 6 L2 6 L5 19" stroke="#2c2a26" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+     <path d="M-5 -10 Q0 -14 5 -10 L4 6 L-4 6Z" fill="#6e2f2c"/>
+     <circle cx="0" cy="-15" r="4.2" fill="#e8c9a4"/><path d="M-4.5 -16 Q0 -22 4.5 -16 L6 -15.5 L-4.5 -15Z" fill="#f5ede0"/>
+     <g class="swing" transform="translate(1 -6)"><path d="M0 0 L3 14" stroke="#e8c9a4" stroke-width="2.4" stroke-linecap="round"/><path d="M3 14 L5 34" stroke="#d8d2c4" stroke-width="1.4"/><path d="M5 34 l5 1" stroke="#cfc6b2" stroke-width="3" stroke-linecap="round"/></g>
+     <circle cx="10" cy="20" r="1.6" fill="#fff"/>
+    </g>
+    <!-- 걸어가는 두 사람 -->
+    <g transform="translate(222 196)">
+     <path d="M-3 16 L-1 4 M3 16 L1 4" stroke="#2c2a26" stroke-width="2.6" stroke-linecap="round"/>
+     <path d="M-4 -8 Q0 -11 4 -8 L3 5 L-3 5Z" fill="#1f4a38"/><circle cx="0" cy="-12" r="3.6" fill="#e8c9a4"/>
+     <rect x="5" y="-12" width="5" height="18" rx="2" fill="#7a4a2a"/><path d="M6 -12 v-5 M8 -12 v-6 M9.5 -12 v-4" stroke="#d8d2c4" stroke-width="1"/>
+     <g transform="translate(20 1)"><path d="M-3 15 L-1 4 M3 15 L1 4" stroke="#2c2a26" stroke-width="2.6" stroke-linecap="round"/><path d="M-4 -8 Q0 -11 4 -8 L3 5 L-3 5Z" fill="#a8834a"/><circle cx="0" cy="-12" r="3.6" fill="#e8c9a4"/><path d="M-4 -13 Q0 -18 4 -13Z" fill="#3a3630"/></g>
+    </g>
+   </svg>
+   <div id="leaves" style="position:absolute;inset:0;overflow:hidden" aria-hidden="true"></div>
+  </div>
+  <div class="facts">
+   <div><b>제10회</b><span>2027 가을</span></div>
+   <div><b>회원 16명</b><span>E.F.O.F.</span></div>
+   <div><b>1박 2일</b><span>베스트볼 · 스트로크</span></div>
+  </div>
+ </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="메뉴">
+ <button role="tab" aria-selected="true" aria-controls="pClassics" id="tClassics">대회</button>
+ <button role="tab" aria-selected="false" aria-controls="pRecords" id="tRecords">기록</button>
+ <button role="tab" aria-selected="false" aria-controls="pHall" id="tHall">전당</button>
+ <a class="lounge" href="https://efof-members.uandix.workers.dev/">라운지</a>
+</nav>
+
+<main>
+<section id="pClassics" role="tabpanel" aria-labelledby="tClassics">
+ <div id="days"></div>
+ <p class="note">※ 제1~6회의 연도와 사진은 모으는 중입니다<br>❖ 회원 이름과 타수는 라운지에서 보실 수 있어요</p>
+</section>
+
+<section id="pRecords" role="tabpanel" aria-labelledby="tRecords" hidden>
+ <div class="card">
+  <div class="eyeb">THE RECORDS</div>
+  <h2>숫자로 남은 아홉 번의 가을</h2>
+  <div class="stats">
+   <div><b>IX</b><span>지금까지의 대회</span></div>
+   <div><b>17</b><span>역대 출전 회원</span></div>
+   <div><b>91</b><span>제2~9회 연인원</span></div>
+   <div><b>7</b><span>제2~9회 개근</span></div>
+  </div>
+ </div>
+ <div class="card">
+  <div class="eyeb">THE FORMAT</div>
+  <h2>1박 2일, 두 번의 라운드</h2>
+  <div style="margin-top:8px">
+   <div class="rule"><span class="n">I</span><div><strong>첫날 · 베스트볼</strong><p>둘이 한 팀. 홀마다 더 좋은 점수가 팀 점수가 됩니다.</p></div></div>
+   <div class="rule"><span class="n">II</span><div><strong>둘째 날 · 스트로크</strong><p>각자의 이름으로 칩니다. 우승자가 그해의 챔피언.</p></div></div>
+   <div class="rule"><span class="n">+3</span><div><strong>챔피언의 짐</strong><p>우승할 때마다 다음 해부터 핸디캡이 3타씩 더해집니다.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="pHall" role="tabpanel" aria-labelledby="tHall" hidden>
+ <div class="card">
+  <div class="eyeb">HALL OF CHAMPIONS</div>
+  <h2>해마다 한 사람의 이름이</h2>
+  <ul class="roll" id="roll"></ul>
+  <p style="margin:12px 0 0;font-size:14px;color:var(--soft)">챔피언의 이름과 우승 타수는 라운지에서 공개합니다.</p>
+ </div>
+</section>
+
+<div class="host"><img src="../img/epo-caddie-round.svg" alt="캐디 마스터 에포"><p><b>캐디 마스터 에포</b>"오늘은 바람을 읽으셔야 합니다, 회원님."</p></div>
+</main>
+
+<footer><div class="eye">E.F.O.F. · EVERYTHING FOR OUR FUTURE</div>Bae's Classic Open · 회장님의 성 '배'에서 시작된 이름</footer>
+</div>
+
+<script>
+const DAYS = [
+ {cls:'c10', rn:'X', t:'제10회 · 2027 가을', s:'날짜와 장소를 정하는 중', rows:[['준비','날짜·장소 의견 모으기','회원 의견을 모으는 중'],['다음','초대장 · 참가 신청 · 조 편성','준비 중']], q:'열 번째 가을을 기다리며'},
+ {cls:'c9', rn:'IX', t:'제9회 · 2026.9.12 – 13', s:'동촌GC · 1박 2일 · 16명', open:true, rows:[['골프장','동촌GC East·West 18홀','충북 충주'],['숙소','하늘계곡연수펜션','충북 제천'],['인원','16명','2인 1팀 8팀 · 4개 조'],['첫날','베스트볼','여덟 팀이 겨룸'],['둘째 날','개인 스트로크','핸디캡을 더한 동타 끝에 챔피언 결정']], q:'두 라운드 모두 접전이었던 가을'},
+ {cls:'c8', rn:'VIII', t:'제8회 · 2025.9.13 – 14', s:'스카이밸리CC', rows:[['골프장','스카이밸리CC',''],['인원','확인 중','']], q:'여덟 번째로 맞은 가을'},
+ {cls:'c7', rn:'VII', t:'제7회 · 2024.11.2', s:'오렌지듄스 영종GC', rows:[['골프장','오렌지듄스 영종GC','인천 영종도'],['인원','확인 중','']], q:'바다를 곁에 둔 늦가을 라운드'},
+ {cls:'c0', rn:'I–VI', t:'처음 여섯 번의 대회', s:'골든베이 · 무안 · 자유로', rows:[['I','골든베이CC','스트로크'],['II','골든베이CC','스트로크'],['III','무안CC','스트로크'],['IV','무안CC','스트로크'],['V','자유로CC','스트로크'],['VI','자유로CC','OB vs YB 하모니매치']], q:'골든베이에서 시작된 이야기'}
+];
+document.getElementById('days').innerHTML = DAYS.map((d, i) => `
+ <article class="day ${d.cls}">
+  <button class="dh" aria-expanded="${!!d.open}" aria-controls="dl${i}"><span class="dn"${d.rn.length > 3 ? ' style="font-size:15px"' : ''}>${d.rn}</span><span><b>${d.t}</b><small>${d.s}</small></span><span class="chev" aria-hidden="true"></span></button>
+  <div class="tl" id="dl${i}" ${d.open ? '' : 'hidden'}>
+   ${d.rows.map(([k, a, b]) => `<div class="it"><span class="k">${k}</span><div><strong>${a}</strong>${b ? `<p>${b}</p>` : ''}</div></div>`).join('')}
+   <p class="quote">${d.q}</p>
+  </div>
+ </article>`).join('');
+document.querySelectorAll('.dh').forEach(b => b.addEventListener('click', () => {
+  const o = b.getAttribute('aria-expanded') === 'true';
+  b.setAttribute('aria-expanded', String(!o));
+  document.getElementById(b.getAttribute('aria-controls')).hidden = o;
+}));
+
+const ROLL = [['2027','제10회','다음 이름을 기다립니다',1],['2026','제9회 · 동촌GC'],['2025','제8회 · 스카이밸리CC'],['2024','제7회 · 영종도'],['VI','제6회 · 하모니매치','개인 챔피언 없음',2],['V','제5회 · 자유로CC'],['IV','제4회 · 무안CC'],['III','제3회 · 무안CC'],['II','제2회 · 골든베이CC'],['I','제1회 · 골든베이CC']];
+document.getElementById('roll').innerHTML = ROLL.map(([y, c, r, k]) => `<li class="${k === 2 ? 'dim' : ''}"><span class="y">${y}</span><span class="c">${c}</span>${k ? `<span style="font-size:13px;color:var(--soft)">${r}</span>` : '<span class="seal">MEMBERS</span>'}</li>`).join('');
+
+const tabs = [...document.querySelectorAll('[role=tab]')];
+tabs.forEach(t => t.addEventListener('click', () => {
+  tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+  const top = document.querySelector('.tabs').offsetTop; if (scrollY > top) scrollTo({top, behavior: 'smooth'});
+}));
+
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const box = document.getElementById('leaves'), C = ['#b5562e', '#d98a3a', '#8b3f38', '#c9a03c'];
+  for (let i = 0; i < 14; i++) {
+    const l = document.createElement('i'); l.className = 'leaf';
+    l.style.cssText = `left:${Math.random() * 100}%;background:${C[i % 4]};animation-duration:${6 + Math.random() * 6}s;animation-delay:${-Math.random() * 10}s;opacity:${.6 + Math.random() * .4}`;
+    box.appendChild(l);
+  }
+}
+</script>
+</body>
+</html>
