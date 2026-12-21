@@ -9,136 +9,115 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <style>
-:root{--green:#1f4a38;--wine:#6e2f2c;--wine2:#8b3f38;--paper:#fbf6ec;--ivory:#f5ede0;--ink:#3d2c22;--soft:#6f6052;--line:#dccdb5;--gold:#a8834a}
+:root{--gold:#c9a45a;--gold2:#e9cf8c;--goldd:#8a6a2e;--ink:#efe3c8;--soft:#b3a386;--line:rgba(201,164,90,.26);--panel:#17120d;--panel2:#1f1811}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:#e3d9c8;color:var(--ink);font:16px/1.6 "Noto Sans KR",sans-serif;-webkit-tap-highlight-color:transparent}
-.wrap{max-width:440px;margin:0 auto;background:var(--ivory);min-height:100vh;padding:14px 0 calc(60px + env(safe-area-inset-bottom))}
+body{margin:0;background:#080605;overflow-x:hidden;color:var(--ink);font:16px/1.6 "Noto Sans KR",sans-serif;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:460px;margin:0 auto;min-height:100vh;padding:0 0 calc(60px + env(safe-area-inset-bottom));
+ background:
+  linear-gradient(90deg,rgba(201,164,90,.08),transparent 6%,transparent 94%,rgba(201,164,90,.08)),
+  radial-gradient(ellipse 140% 50% at 50% 0,#211a12,transparent 70%),
+  linear-gradient(#15110c,#0d0a07);box-shadow:0 0 0 1px rgba(201,164,90,.18)}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* 표지 */
-.frame{margin:0 14px;border:1px solid var(--gold);padding:5px;background:#0d1424}
-.frame>.in{background:
- radial-gradient(ellipse 60% 34% at 50% 22%,rgba(255,226,160,.16),transparent 70%),
- url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='64' viewBox='0 0 56 64'%3E%3Cg fill='none' stroke='%23c9a65a' stroke-opacity='.13' stroke-width='1'%3E%3Cpath d='M28 6c6 8 6 18 0 26c-6-8-6-18 0-26z'/%3E%3Cpath d='M28 32c8-6 18-6 22 0c-6 2-14 2-22 0zM28 32c-8-6-18-6-22 0c6 2 14 2 22 0z'/%3E%3Cpath d='M28 32v14M22 50h12'/%3E%3C/g%3E%3C/svg%3E"),
- linear-gradient(#16203a,#0c1222)}
-.frame>.in{border:1px solid var(--gold);text-align:center;overflow:hidden}
-.hang{position:relative;width:min(66%,260px);margin:22px auto 0;transform-origin:50% 0;animation:sway 7s ease-in-out infinite}
-@keyframes sway{0%,100%{transform:rotate(-1.1deg)}50%{transform:rotate(1.1deg)}}
-.cord{display:block;width:100%;height:auto;margin-bottom:-6px}
-.pennant{display:block;width:100%;height:auto;filter:drop-shadow(0 16px 18px rgba(0,0,0,.6))}
-.crest{margin:22px auto 0;width:62px;height:62px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;outline:1px solid var(--gold);outline-offset:3px}
-.crest img{width:40px;height:auto}
-.eye{margin-top:14px;font-family:"Cormorant Garamond",serif;font-size:13px;letter-spacing:.2em;color:#d9bd7c}
-.in small{display:block;margin-top:12px;font-size:13.5px;color:var(--soft)}
-.in h1{margin:6px 0 0;font-family:"Gowun Batang",serif;font-weight:700;font-size:34px;line-height:1.22;color:#f3e4bf;text-shadow:0 2px 12px rgba(0,0,0,.5)}
-.in .orn{color:#c9a65a}
-.orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0 4px;color:var(--gold);font-size:12px}
-.orn:before,.orn:after{content:"";width:46px;height:1px;background:var(--gold)}
-.in p{margin:0 0 18px;font-size:14.5px;color:#cbbd9f;letter-spacing:.02em}
-.photo{margin:0 18px 18px;padding:5px;border:1px solid rgba(201,166,90,.7);background:rgba(0,0,0,.25)}
-.photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
-.photo figcaption{margin-top:6px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:14px;color:#c9a65a}
-.glow{animation:glow 3.5s ease-in-out infinite}@keyframes glow{50%{opacity:.55}}
-.flag{transform-origin:0 0;animation:flag 2.4s ease-in-out infinite}@keyframes flag{50%{transform:skewY(-6deg) scaleX(.92)}}
-.swing{transform-origin:0 0;animation:swing 3.2s ease-in-out infinite}@keyframes swing{0%,60%,100%{transform:rotate(0)}30%{transform:rotate(-115deg)}45%{transform:rotate(40deg)}}
-.leaf{position:absolute;top:-8px;width:7px;height:5px;border-radius:5px 0;pointer-events:none;animation:fall linear infinite}@keyframes fall{to{transform:translate(-30px,250px) rotate(320deg)}}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(201,166,90,.6);background:rgba(8,12,22,.55)}
-.facts div{padding:12px 6px}.facts div+div{border-left:1px solid rgba(201,166,90,.3)}
-.facts b{display:block;font-family:"Gowun Batang",serif;font-size:15px;color:#f0dca4}
-.facts span{font-size:12.5px;color:#b9ab8f}
+/* 대연회장 표지 */
+.hall-hero{position:relative;line-height:0;overflow:hidden;border-bottom:1px solid var(--goldd)}
+.hall-hero img.base{display:block;width:100%;height:auto}
+.hall-hero img.orig{position:absolute;left:0;top:0;width:100%;height:auto}
+.hall-hero.live img.orig{display:none}
+#hallfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0}
+#hallfx.on{opacity:1}
+.lamp{position:absolute;width:30%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;mix-blend-mode:screen;
+ background:radial-gradient(circle,rgba(255,206,130,.55) 0,rgba(255,170,80,.22) 18%,rgba(255,150,60,.06) 42%,transparent 66%);animation:flick 2.6s infinite}
+.lamp.r{animation-duration:3.1s;animation-delay:-1.2s}
+.lamp i{position:absolute;left:50%;top:50%;width:9%;height:13%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(rgba(255,248,220,.95),rgba(255,214,140,0) 70%);animation:core .45s infinite alternate}
+@keyframes flick{0%,100%{opacity:.85}12%{opacity:.62}20%{opacity:.95}37%{opacity:.7}49%{opacity:1}63%{opacity:.66}78%{opacity:.92}88%{opacity:.74}}
+@keyframes core{from{opacity:.75;transform:translate(-50%,-52%) scale(.92,1.05)}to{opacity:1;transform:translate(-50%,-48%) scale(1.06,.95)}}
+.plaque{position:relative;margin:-26px 18px 0;padding:22px 16px 20px;text-align:center;background:linear-gradient(#251d15,#15100c);border:1px solid #a7853f;
+ box-shadow:inset 0 0 0 4px #110d09,inset 0 0 0 5px #6b5430,0 14px 30px rgba(0,0,0,.7)}
+.plaque:before,.plaque:after{content:"❖";position:absolute;top:50%;transform:translateY(-50%);font-size:11px;color:var(--gold)}
+.plaque:before{left:12px}.plaque:after{right:12px}
+.eye{font-family:"Cormorant Garamond",serif;font-size:13px;letter-spacing:.26em;color:var(--gold2)}
+.plaque h1{margin:8px 0 6px;font-family:"Gowun Batang",serif;font-weight:700;font-size:33px;line-height:1.22;color:#f6e7c1;text-shadow:0 2px 0 #000,0 0 18px rgba(233,207,140,.18)}
+.plaque p{margin:0;font-size:14px;color:var(--soft);letter-spacing:.02em}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}
+.facts div{padding:13px 4px 14px}.facts div+div{border-left:1px solid var(--line)}
+.facts b{display:block;font-family:"Gowun Batang",serif;font-size:15px;color:var(--gold2)}
+.facts span{font-size:12.5px;color:var(--soft)}
 
 /* 탭 */
-.tabs{display:flex;gap:6px;margin:18px 0 0;padding:6px 14px;position:sticky;top:0;z-index:20;background:var(--ivory);border-bottom:1px solid var(--gold)}
-.tabs button,.tabs a{flex:1;min-height:46px;padding:0 4px;background:var(--paper);border:1px solid var(--line);font-weight:500;font-size:14.5px;color:var(--soft);white-space:nowrap;display:grid;place-items:center;text-decoration:none}
-.tabs button[aria-selected=true]{color:var(--paper);background:var(--green);border-color:var(--green)}
-.tabs{overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
-.tabs{gap:4px;padding:6px 10px}.tabs button,.tabs a{flex:1 0 auto;padding:0 6px;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:1px}
+.tabs{display:flex;gap:4px;margin:0;padding:8px 10px;position:sticky;top:0;z-index:20;background:rgba(12,9,7,.94);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid var(--goldd);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.tabs a{flex:1 0 auto;min-height:44px;padding:0 9px;background:transparent;border:1px solid rgba(201,164,90,.35);font-weight:500;font-size:14px;color:var(--soft);white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:1px;text-decoration:none;font-family:"Gowun Batang",serif}
 .tabs button small{font-size:10px;opacity:.8}
-.tabs .lounge{flex:1 0 auto;background:transparent;border:1px dashed var(--gold);color:#8a6a2e}
+.tabs button[aria-selected=true]{color:#1a130b;background:linear-gradient(#f0d896,#c49a4e 60%,#a37a36);border-color:#e3c27a;font-weight:700}
+.tabs .lounge{border-style:double;border-width:3px;border-color:var(--goldd);color:var(--gold2)}
 
-/* 접히는 카드 (회차) */
-.day{margin:16px 14px 0;background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--dc,var(--gold))}
-.dh{width:100%;border:0;background:none;display:flex;align-items:center;gap:14px;padding:14px 18px;text-align:left;color:var(--ink)}
-.dh[aria-expanded=true]{border-bottom:1px solid var(--line)}
-.dn{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:20px;background:var(--dc,var(--gold));color:#fbf6ec}
-.dh b{display:block;font-family:"Gowun Batang",serif;font-size:18px}
+/* 공통 카드: 금테 두 줄 */
+.card,.day,.host{position:relative;margin:18px 14px 0;background:linear-gradient(var(--panel2),var(--panel));border:1px solid #8c6d34;box-shadow:inset 0 0 0 3px #100c08,inset 0 0 0 4px rgba(201,164,90,.35),0 10px 24px rgba(0,0,0,.5)}
+.card{padding:22px 20px}
+.card h2{margin:4px 0 0;font-family:"Gowun Batang",serif;font-size:21px;color:var(--gold2)}
+.card .eyeb{font-family:"Cormorant Garamond",serif;font-size:13px;letter-spacing:.24em;color:var(--gold)}
+.intro{text-align:center;padding:30px 22px}
+.intro .en{margin:2px 0 0;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;color:var(--gold)}
+.lead{margin:14px 0 0;font-size:15px;color:var(--ink);line-height:1.85}
+.intro .en2{font-family:"Cormorant Garamond",serif;font-size:17px;color:var(--soft);line-height:1.6}
+.motto{margin:20px 0 0;padding-top:16px;border-top:1px solid var(--line);font-family:"Cormorant Garamond",serif;font-size:15px;letter-spacing:.08em;color:var(--gold2)}
+.motto span{font-family:"Gowun Batang",serif;font-size:13.5px;letter-spacing:0;color:var(--soft)}
+.orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0 0;color:var(--gold);font-size:12px}
+.orn:before,.orn:after{content:"";width:46px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}.orn:after{transform:scaleX(-1)}
+
+/* 회차 */
+.day{border-top:2px solid var(--dc,var(--gold));overflow:hidden}
+.ph{display:block;width:calc(100% - 16px);margin:8px 8px 0;height:auto;aspect-ratio:16/10;object-fit:cover;border:1px solid #6b5430;filter:saturate(.9) contrast(1.03)}
+.dh{width:100%;border:0;background:none;display:flex;align-items:center;gap:14px;padding:16px 18px;text-align:left;color:var(--ink);border-bottom:1px solid var(--line)}
+.dn{width:48px;height:48px;flex:none;border-radius:50%;display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:20px;color:var(--gold2);
+ background:radial-gradient(circle at 35% 30%,#3a2e20,#120e0a);border:1px solid var(--gold);box-shadow:0 0 0 3px #120e0a,0 0 0 4px var(--dc,var(--gold))}
+.dh b{display:block;font-family:"Gowun Batang",serif;font-size:18px;color:#f6e7c1}
 .dh small{display:block;font-size:13.5px;color:var(--soft)}
-.chev{margin-left:auto;width:12px;height:12px;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);transform:rotate(45deg) translateY(-3px);transition:transform .25s;flex:none}
-.dh[aria-expanded=true] .chev{transform:rotate(225deg)}
-.tl{padding:6px 18px 10px}
+.tl{padding:6px 18px 12px}
 .it{display:flex;gap:12px;padding:11px 0;border-bottom:1px dotted var(--line)}
 .it:last-child{border-bottom:0}
-.it .k{flex:none;width:58px;font-family:"Gowun Batang",serif;font-size:14px;color:var(--dc,var(--wine));line-height:1.6}
-.it strong{font-size:15px;font-weight:500}
+.it .k{flex:none;width:58px;font-family:"Gowun Batang",serif;font-size:14px;color:var(--gold);line-height:1.6}
+.it strong{font-size:15px;font-weight:500;color:var(--ink)}
 .it p{margin:2px 0 0;font-size:14px;color:var(--soft)}
-.quote{margin:4px 0 6px;text-align:center;font-family:"Gowun Batang",serif;font-size:14.5px;color:var(--dc,var(--gold));display:flex;align-items:center;gap:10px}
+.quote{margin:8px 0 6px;text-align:center;font-family:"Gowun Batang",serif;font-size:14.5px;color:var(--gold2);display:flex;align-items:center;gap:10px}
 .quote:before,.quote:after{content:"";flex:1;height:1px;background:var(--line)}
-.c10{--dc:#a8834a}.c9{--dc:#1f4a38}.c8{--dc:#6e2f2c}.c7{--dc:#3e4f6b}.c0{--dc:#8a7a64}
-.day.c10{border-style:dashed;border-top:3px solid var(--dc)}
+.c10{--dc:#d6b062}.c9{--dc:#4f8a6b}.c8{--dc:#a8393d}.c7{--dc:#4a62a3}.c0{--dc:#9a8a70}
+.day.c10{border-top-style:dashed}
 .note{margin:18px 24px 0;text-align:center;font-size:14px;color:var(--soft);line-height:1.8}
 
-/* 기록 / 전당 */
-.card{margin:16px 14px 0;background:var(--paper);border:1px solid var(--line);padding:18px}
-.intro{text-align:center;padding:26px 20px}
-.intro .en{margin:2px 0 0;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:18px;color:var(--gold)}
-.intro .en2{font-family:"Cormorant Garamond",serif;font-size:17px;color:var(--soft);line-height:1.6}
-.motto{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-family:"Cormorant Garamond",serif;font-size:15px;letter-spacing:.06em;color:var(--green)}
-.motto span{font-family:"Gowun Batang",serif;font-size:13.5px;letter-spacing:0;color:var(--soft)}
-.lead{margin:10px 0 0;font-size:15px;color:var(--ink);line-height:1.8}
-.hist{list-style:none;margin:10px 0 0;padding:0}
-.hist li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dotted var(--line)}
-.hist li:last-child{border-bottom:0}
-.hist .y{width:56px;font-family:"Cormorant Garamond",serif;font-size:19px;font-weight:600;color:var(--green)}
-.hist .c{flex:1;font-size:14.5px}
-.hist button{border:0;background:none;color:var(--gold);font-size:13.5px;padding:6px 0 6px 8px}
-.ph{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-bottom:1px solid var(--line)}
-.card h2{margin:0;font-family:"Gowun Batang",serif;font-size:20px;color:var(--green)}
-.card .eyeb{font-family:"Cormorant Garamond",serif;font-size:13px;letter-spacing:.18em;color:var(--gold)}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:14px}
-.stats div{background:var(--paper);padding:14px 10px;text-align:center}
-.stats b{display:block;font-family:"Cormorant Garamond",serif;font-size:34px;font-weight:600;line-height:1.1;color:var(--green)}
-.stats span{font-size:13px;color:var(--soft)}
-.rule{display:flex;gap:12px;padding:12px 0;border-bottom:1px dotted var(--line)}
-.rule:last-child{border-bottom:0}
-.rule .n{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:17px;color:var(--wine)}
-.rule strong{display:block;font-family:"Gowun Batang",serif;font-size:16px}
-.rule p{margin:2px 0 0;font-size:14px;color:var(--soft)}
-.roll{list-style:none;margin:12px 0 0;padding:0}
-.roll li{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px dotted var(--line)}
-.roll .y{width:48px;font-family:"Cormorant Garamond",serif;font-size:19px;font-weight:600;color:var(--green)}
-.roll .c{flex:1;font-size:14.5px}
-.seal{font-family:"Cormorant Garamond",serif;font-size:12px;letter-spacing:.14em;color:var(--gold);border:1px solid var(--gold);padding:2px 8px;white-space:nowrap}
-.roll li.dim{opacity:.55}
-.host{display:flex;gap:12px;align-items:center;margin:20px 14px 0;padding:14px 16px;background:var(--paper);border:1px solid var(--line)}
-.host img{width:58px;flex:none}
+/* 전당 */
+.roll{list-style:none;margin:14px 0 0;padding:0}
+.roll li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dotted var(--line)}
+.roll li:last-child{border-bottom:0}
+.roll .y{width:48px;font-family:"Cormorant Garamond",serif;font-size:19px;font-weight:600;color:var(--gold2)}
+.roll .c{flex:1;font-size:14.5px;color:var(--ink)}
+.seal{font-family:"Cormorant Garamond",serif;font-size:12px;letter-spacing:.14em;color:#1a130b;background:linear-gradient(#ecd28f,#b8903f);padding:2px 9px;white-space:nowrap}
+.roll li.dim{opacity:.5}
+.host{display:flex;gap:12px;align-items:center;padding:14px 16px}
+.host img{width:58px;flex:none;border-radius:50%;border:1px solid var(--gold);background:#efe3c8}
 .host p{margin:0;font-size:14.5px;color:var(--ink)}
-.host b{display:block;font-family:"Gowun Batang",serif;color:var(--green)}
-footer{margin:28px 14px 0;text-align:center;color:var(--soft);font-size:13px}
-footer .eye{margin-top:4px}
+.host b{display:block;font-family:"Gowun Batang",serif;color:var(--gold2)}
+footer{margin:34px 14px 0;text-align:center;color:var(--soft);font-size:13px}
+footer .eye{margin-bottom:4px}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<header class="frame">
- <div class="in">
-  <div class="hang" aria-hidden="false">
-   <svg class="cord" viewBox="0 0 240 46" aria-hidden="true"><path d="M30 44 L120 8 L210 44" fill="none" stroke="#d9bd7c" stroke-width="1.6"/><circle cx="120" cy="7" r="5.5" fill="#d9bd7c"/><circle cx="120" cy="7" r="2.2" fill="#6e5220"/></svg>
-   <img class="pennant" src="../img/banner.webp" width="560" height="825" alt="사슴 두 마리와 왕관, 고딕체 B, GOLF, TRAVEL AND PEOPLE 리본, 모임 문장이 수놓인 남색 가문 깃발">
-  </div>
-  <div class="eye">GOLF, TRAVEL &amp; PEOPLE</div>
-  <h1>골프, 여행<br>그리고 사람</h1>
-  <div class="orn">❖</div>
-  <p>E.F.O.F. · Everything For Our Future</p>
-  <figure class="photo"><img src="../img/hero.webp" alt="해 질 녘 클럽하우스 테라스 너머로 보이는 코스"><figcaption>The Terrace, at dusk</figcaption></figure>
-  <div class="facts">
-   <div><b>회원 16명</b><span>Members</span></div>
-   <div><b>아홉 번의 가을</b><span>Bae's Classic</span></div>
-   <div><b>제10회</b><span>2027 가을</span></div>
-  </div>
+<header>
+ <div class="hall-hero"><img class="base" src="../img/hall-base.webp" width="1271" height="1238" alt="대리석 벽과 금빛 아치 아래 걸린 모임 깃발, 양쪽의 와인색·남색 세모 깃발과 벽등">
+  <img class="orig" src="../img/hall.webp" alt="" aria-hidden="true">
+  <canvas id="hallfx" aria-hidden="true"></canvas>
+  <div class="lamp" style="left:9.2%;top:75.6%"><i></i></div><div class="lamp r" style="left:90.9%;top:75.6%"><i></i></div></div>
+ <div class="plaque"><div class="eye">GOLF, TRAVEL &amp; PEOPLE</div><h1>골프, 여행<br>그리고 사람</h1><p>E.F.O.F. · Everything For Our Future</p></div>
+ <div class="facts">
+  <div><b>회원 16명</b><span>Members</span></div>
+  <div><b>아홉 번의 가을</b><span>Bae's Classic</span></div>
+  <div><b>제10회</b><span>2027 가을</span></div>
  </div>
 </header>
 
@@ -158,6 +137,7 @@ footer .eye{margin-top:4px}
  <div class="card intro">
   <div class="eyeb">ABOUT US</div>
   <h2>골프, 여행 그리고 사람</h2>
+  <div class="orn">❖</div>
   <p class="en">Golf, Travel &amp; People</p>
   <p class="lead">골프를 치고, 함께 여행하고, 그 길 위에서 사람을 남기는 열여섯 명의 모임입니다. 해마다 가을이면 1박 2일로 한자리에 모여 Bae's Classic Open을 엽니다.</p>
   <p class="lead en2">Sixteen friends who play golf, travel together, and keep each other along the way. Every autumn we gather for two days at the Bae's Classic Open.</p>
@@ -171,7 +151,7 @@ footer .eye{margin-top:4px}
   <div class="eyeb">HALL OF CHAMPIONS</div>
   <h2>해마다 한 사람의 이름이</h2>
   <ul class="roll" id="roll"></ul>
-  <p style="margin:12px 0 0;font-size:14px;color:var(--soft)">챔피언의 이름과 우승 타수는 라운지에서 공개합니다.</p>
+  <p style="margin:14px 0 0;font-size:14px;color:var(--soft)">챔피언의 이름과 우승 타수는 라운지에서 공개합니다.</p>
  </div>
 </section>
 </main>
@@ -214,6 +194,66 @@ function go(id) {
 tabs.forEach(t => t.addEventListener('click', () => go(t.dataset.p)));
 document.getElementById('hist') && document.getElementById('hist').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
 
+</script>
+<script>window.HALL_IMG="../img/hall-";</script><script>(()=>{
+const GEO=[{"A": [109.97562893651475, 221.0166920419265], "B": [324.97562893651474, 475.0166920419265], "C": [99.52126614488641, 771.8149244350843], "Ar": [97, 232], "Br": [312, 486], "tip": [101, 766], "box": [70, 200, 345, 870], "tb": [80, 752, 124, 866]}, {"A": [1160.9991646340798, 221.04654028225616], "B": [946.9991646340798, 475.04654028225616], "C": [1171.472021170888, 771.8166273451595], "Ar": [1174, 232], "Br": [960, 486], "tip": [1170, 766], "box": [925, 200, 1205, 870], "tb": [1147, 752, 1192, 866]}],IW=1271,IH=1238,BASE=window.HALL_IMG||'';
+const cv=document.getElementById('hallfx'),ctx=cv.getContext('2d'),lay=document.createElement('canvas'),lx=lay.getContext('2d');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const L=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+GEO.forEach((f,k)=>{f.ph=k?2.3:0;f.side=k?1:-1;f.M=L(f.A,f.B,.5);
+ let dx=f.C[0]-f.M[0],dy=f.C[1]-f.M[1],l=Math.hypot(dx,dy);f.d=[dx/l,dy/l];f.n=[f.d[1],-f.d[0]];f.len=l;});
+const ld=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=BASE+s;});
+const NS=7,NR=20,S=2.9;
+function pos(f,s,r,t){
+ let R=L(L(f.A,f.B,s),f.C,r);
+ const th=.04*Math.sin(.31*t+f.ph)*r*f.side,cs=Math.cos(th),sn=Math.sin(th),dx=R[0]-f.M[0],dy=R[1]-f.M[1];
+ R=[f.M[0]+dx*cs-dy*sn,f.M[1]+dx*sn+dy*cs];
+ const A=S*5.6*(.72+.22*Math.sin(.43*t+f.ph)+.12*Math.sin(1.13*t+1+f.ph)),rp=Math.pow(r,1.5);
+ const p1=6.2832*.85*r-2.2*t+s*.7*(1-r)+f.ph,p2=6.2832*1.75*r-3.5*t+f.ph*2;
+ const w=A*rp*(Math.sin(p1)+.3*Math.sin(p2)),sh=-A*.2*rp*(1-Math.cos(p1))*.5;
+ return [R[0]+f.n[0]*w+f.d[0]*sh,R[1]+f.n[1]*w+f.d[1]*sh,Math.cos(p1)*Math.pow(r,.7)*(A/(S*5.6))];
+}
+function drawTri(g,img,p0,p1,p2,u0,u1,u2){
+ const det=(u1[0]-u0[0])*(u2[1]-u0[1])-(u2[0]-u0[0])*(u1[1]-u0[1]);if(Math.abs(det)<1e-6)return;
+ const a=((p1[0]-p0[0])*(u2[1]-u0[1])-(p2[0]-p0[0])*(u1[1]-u0[1]))/det,b=((p1[1]-p0[1])*(u2[1]-u0[1])-(p2[1]-p0[1])*(u1[1]-u0[1]))/det,
+  c=((p2[0]-p0[0])*(u1[0]-u0[0])-(p1[0]-p0[0])*(u2[0]-u0[0]))/det,d=((p2[1]-p0[1])*(u1[0]-u0[0])-(p1[1]-p0[1])*(u2[0]-u0[0]))/det,
+  e=p0[0]-a*u0[0]-c*u0[1],f=p0[1]-b*u0[0]-d*u0[1];
+ const mx=(p0[0]+p1[0]+p2[0])/3,my=(p0[1]+p1[1]+p2[1])/3,ex=q=>{const vx=q[0]-mx,vy=q[1]-my,l=Math.hypot(vx,vy)||1;return [q[0]+vx/l*1.2,q[1]+vy/l*1.2]};
+ const q0=ex(p0),q1=ex(p1),q2=ex(p2);
+ g.save();g.beginPath();g.moveTo(...q0);g.lineTo(...q1);g.lineTo(...q2);g.closePath();g.clip();g.transform(a,b,c,d,e,f);g.drawImage(img,0,0);g.restore();
+}
+function flag(g,f,t){
+ const G=[],U=[];
+ for(let j=0;j<=NR;j++){const r=j/NR;G[j]=[];U[j]=[];for(let i=0;i<=NS;i++){const s=i/NS,R=L(L(f.A,f.B,s),f.C,r);G[j][i]=pos(f,s,r,t);U[j][i]=[R[0]-f.box[0],R[1]-f.box[1]];}}
+ for(let j=0;j<NR;j++)for(let i=0;i<NS;i++){const a=G[j][i],b=G[j][i+1],c=G[j+1][i+1],d=G[j+1][i];
+  drawTri(g,f.tex,a,b,c,U[j][i],U[j][i+1],U[j+1][i+1]);drawTri(g,f.tex,a,c,d,U[j][i],U[j+1][i+1],U[j+1][i]);}
+ g.save();g.globalCompositeOperation='source-atop';
+ for(let j=0;j<NR;j++){const sh=(G[j][0][2]+G[j+1][0][2])/2;
+  g.fillStyle=sh>0?`rgba(255,236,200,${(.12*sh).toFixed(3)})`:`rgba(0,0,0,${(-.32*sh).toFixed(3)})`;
+  g.beginPath();g.moveTo(...G[j][0]);for(let i=1;i<=NS;i++)g.lineTo(G[j][i][0],G[j][i][1]);for(let i=NS;i>=0;i--)g.lineTo(G[j+1][i][0],G[j+1][i][1]);g.closePath();g.fill();}
+ g.restore();
+ // tassel follows the tip and swings a beat late
+ const tp=pos(f,.5,1,t),tq=pos(f,.5,1,t-.15),sw=Math.max(-.45,Math.min(.45,(tp[0]-tq[0])*.035));
+ g.save();g.translate(tp[0],tp[1]);g.rotate(-sw);g.translate(-f.tip[0],-f.tip[1]);g.drawImage(f.tas,f.box[0],f.box[1]);g.restore();
+}
+function frame(ms){
+ const dpr=Math.min(devicePixelRatio||1,3),W=Math.round(cv.clientWidth*dpr),H=Math.round(cv.clientHeight*dpr);
+ if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;lay.width=W;lay.height=H;}
+ const k=W/IW,t=(ms||0)/1000;
+ lx.setTransform(1,0,0,1,0,0);lx.clearRect(0,0,W,H);lx.setTransform(k,0,0,k,0,0);
+ GEO.forEach(f=>flag(lx,f,t));
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W,H);ctx.drawImage(lay,0,0);
+ cv.classList.add('on');
+}
+let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(cv);
+function loop(ms){if(vis)frame(ms);requestAnimationFrame(loop);}
+Promise.all(GEO.flatMap((f,k)=>[ld('pen'+k+'.webp').then(i=>f.tex=i),ld('tas'+k+'.webp').then(i=>f.tas=i)])).then(()=>{
+ if(GEO.some(f=>!f.tex||!f.tas))return;
+ document.querySelector('.hall-hero').classList.add('live');
+ window.__hallFrame=frame;if(RM)frame(0);else requestAnimationFrame(loop);
+});
+addEventListener('resize',()=>RM&&frame(0));
+})();
 </script>
 </body>
 </html>
